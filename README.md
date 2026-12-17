@@ -9,6 +9,17 @@
 - **扫读顺序 + 闯关微练习**：学习路径（`/paths`）、模式库（`/patterns`）、每日挑战与错题复仇（`/challenge`）
 - **AI 助教（BYOK）**：上下文严格锁定本课 claims 与官方文档引用，支持自定义 OpenAI 兼容接口
 
+## 系统架构
+
+```mermaid
+flowchart LR
+  Content["src/content/patterns/*.json<br/>14 组多栈代码模式卡片"] --> Validator["Zod Schema + Allowlist<br/>npm run validate:content"]
+  Validator --> SSG["Next.js 16 App Router (SSG)<br/>/paths · /patterns · /challenge"]
+  SSG --> Shiki["Shiki 多语言高亮 + 微练习"]
+  SSG --> Tutor["/api/ai/chat (BYOK)<br/>锁定本课 Claims 的 AI 助教"]
+  SSG --> Progress["localStorage<br/>XP / 闯关 / 错题复仇进度"]
+```
+
 ## 快速开始
 
 ```bash
