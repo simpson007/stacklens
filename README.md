@@ -1,5 +1,7 @@
 # StackLens
 
+**简体中文** | [English](./README.en.md)
+
 > A multi-stack code-reading trainer for the AI era built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Zod citation validation, Shiki syntax highlighting, and a BYOK AI tutor locked to official documentation claims.
 
 面向 AI 时代的多栈**代码认读**训练平台：不求一开始就全栈精通，先建立跨语言快速读懂陌生代码的能力。
