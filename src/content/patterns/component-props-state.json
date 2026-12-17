@@ -1,0 +1,132 @@
+{
+  "id": "component-props-state",
+  "title": "② 组件：外面传的 vs 自己记的",
+  "summary": "前端打底：props 是爹给的，state/ref 是自己小本本。仍比错误通道简单。",
+  "order": 2,
+  "stage": "foundation",
+  "level": "L1",
+  "tags": ["frontend", "vue", "react", "components", "入门"],
+  "status": "verified",
+  "languages": ["vue", "react", "typescript"],
+  "doc_versions": {
+    "vue": "3.x",
+    "react": "19 docs",
+    "typescript": "5.x"
+  },
+  "prerequisites": ["functions-basics"],
+  "scan_order": [
+    "组件叫什么、边界在哪",
+    "哪些是外面传入的 props（别乱改）",
+    "哪些是自己的 count/state，点一下会变"
+  ],
+  "intent": "组件 = 可复用的小界面：外面传 props，里面用状态记住会变的东西。",
+  "authorities": [
+    {
+      "source": "official",
+      "title": "Vue 3 — Props",
+      "url": "https://vuejs.org/guide/components/props.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "Props 是父组件向子组件传递数据的官方途径；子组件不应直接修改 prop。"
+    },
+    {
+      "source": "official",
+      "title": "Vue 3 — Reactivity Fundamentals (ref)",
+      "url": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "ref 用于持有深层响应式的值，.value 读写。"
+    },
+    {
+      "source": "official",
+      "title": "React — Passing Props to a Component",
+      "url": "https://react.dev/learn/passing-props-to-a-component",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "Props 是只读的组件输入；父组件传递，子组件读取。"
+    },
+    {
+      "source": "official",
+      "title": "React — State: A Component's Memory",
+      "url": "https://react.dev/learn/state-a-components-memory",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "State 保存组件自身随时间变化的信息；setState 触发重新渲染。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-vue-props",
+      "text": "Vue 中 props 由父传入，子组件应视为只读输入。",
+      "authority_refs": [0]
+    },
+    {
+      "id": "c-vue-ref",
+      "text": "Vue 3 组合式 API 常用 ref 保存组件本地响应式状态。",
+      "authority_refs": [1]
+    },
+    {
+      "id": "c-react-props",
+      "text": "React props 是组件的只读输入。",
+      "authority_refs": [2]
+    },
+    {
+      "id": "c-react-state",
+      "text": "React 用 state 保存组件记忆；更新 state 会排队重新渲染。",
+      "authority_refs": [3]
+    }
+  ],
+  "snippets": {
+    "vue": "<script setup lang=\"ts\">\nimport { ref } from \"vue\";\n\nconst props = defineProps<{ label: string }>();\nconst count = ref(0);\n\nfunction inc() {\n  count.value += 1;\n}\n</script>\n\n<template>\n  <button type=\"button\" @click=\"inc\">\n    {{ props.label }}: {{ count }}\n  </button>\n</template>",
+    "react": "import { useState } from \"react\";\n\ntype Props = { label: string };\n\nexport function Counter({ label }: Props) {\n  const [count, setCount] = useState(0);\n  return (\n    <button type=\"button\" onClick={() => setCount((c) => c + 1)}>\n      {label}: {count}\n    </button>\n  );\n}",
+    "typescript": "// 与框架无关的「输入 / 本地记忆」模型（帮助对照）\ntype Props = { label: string };\n\ntype ViewModel = {\n  props: Props;\n  count: number;\n  inc: () => void;\n};\n\nfunction createCounter(props: Props): ViewModel {\n  let count = 0;\n  return {\n    props,\n    get count() {\n      return count;\n    },\n    inc() {\n      count += 1;\n    },\n  };\n}"
+  },
+  "annotations": {
+    "vue": [
+      { "line": 4, "note": "defineProps：外部输入" },
+      { "line": 5, "note": "ref：本地状态" }
+    ],
+    "react": [
+      { "line": 5, "note": "解构 props" },
+      { "line": 6, "note": "useState：本地状态" }
+    ]
+  },
+  "quizzes": [
+    {
+      "type": "single_choice",
+      "id": "q1",
+      "prompt": "父组件传入、子组件不应直接改写的是？",
+      "options": [
+        { "id": "a", "text": "props" },
+        { "id": "b", "text": "子组件内部的 count 状态" },
+        { "id": "c", "text": "CSS 文件名" },
+        { "id": "d", "text": "package-lock.json" }
+      ],
+      "answer_id": "a",
+      "explanation": "Vue/React 官方均强调 props 作为只读输入。",
+      "claim_ids": ["c-vue-props", "c-react-props"]
+    },
+    {
+      "type": "single_choice",
+      "id": "q2",
+      "prompt": "点击按钮数字增加，依赖的是？",
+      "options": [
+        { "id": "a", "text": "仅修改 props.label" },
+        { "id": "b", "text": "更新组件本地状态（ref / useState）" },
+        { "id": "c", "text": "修改 HTML 文件扩展名" },
+        { "id": "d", "text": "Go 的 defer" }
+      ],
+      "answer_id": "b",
+      "explanation": "本地状态变更驱动 UI 更新。",
+      "claim_ids": ["c-vue-ref", "c-react-state"]
+    },
+    {
+      "type": "intent",
+      "id": "q3",
+      "prompt": "一句话区分 props 与 state。",
+      "reference_answer": "props 是外部传入的只读输入，state 是组件自己的可变记忆。",
+      "keywords": ["props", "state", "外部", "只读", "内部", "可变", "传入"],
+      "explanation": "这是前端认读的核心二分。"
+    }
+  ],
+  "risk_notes": [
+    "直接改 props 是常见误读/误改。",
+    "把服务端数据只放进本地 state 却不处理更新来源，会导致数据陈旧。"
+  ]
+}

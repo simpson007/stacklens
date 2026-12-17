@@ -1,0 +1,133 @@
+{
+  "id": "collections-iterate",
+  "title": "⑧ 列表与循环",
+  "summary": "搭桥：数组/切片/List、map、for。业务代码大半时间在「遍历一堆东西」。",
+  "order": 8,
+  "stage": "bridge",
+  "level": "L2",
+  "tags": ["collections", "loops", "map", "cross-stack"],
+  "status": "verified",
+  "languages": ["typescript", "go", "python", "java"],
+  "doc_versions": {
+    "typescript": "5.x",
+    "go": "1.22+",
+    "python": "3.12",
+    "java": "21"
+  },
+  "prerequisites": ["functions-basics", "types-null"],
+  "scan_order": [
+    "数据装在什么集合里（数组、切片、List、map）",
+    "循环从哪到哪、循环变量是什么",
+    "循环里有没有改集合、提前 break、收集结果"
+  ],
+  "intent": "把多个值放在一起，并按规则走访每一个（或键值对）。",
+  "authorities": [
+    {
+      "source": "official",
+      "title": "TypeScript Handbook — Everyday Types (arrays)",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#arrays",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "可用 T[] 或 Array<T> 表示数组类型。"
+    },
+    {
+      "source": "official",
+      "title": "A Tour of Go — Range / Slices",
+      "url": "https://go.dev/tour/moretypes/16",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "for range 可遍历切片等；提供索引与副本值。"
+    },
+    {
+      "source": "official",
+      "title": "Python 3 Tutorial — Data Structures (lists) / for",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "列表是可变序列；for 可迭代序列与其它可迭代对象。"
+    },
+    {
+      "source": "official",
+      "title": "The Java Tutorials — The List Interface",
+      "url": "https://docs.oracle.com/javase/tutorial/collections/interfaces/list.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "List 是有序集合；可用增强 for 等方式遍历。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-ts-arr",
+      "text": "TypeScript 用数组类型描述一列同构或标注过的元素，可用 map/filter 等转换。",
+      "authority_refs": [0]
+    },
+    {
+      "id": "c-go-range",
+      "text": "Go 常用 for range 遍历切片；注意 range 的值是元素的拷贝。",
+      "authority_refs": [1]
+    },
+    {
+      "id": "c-py-list",
+      "text": "Python 列表可变；for x in xs 按迭代协议取元素。",
+      "authority_refs": [2]
+    },
+    {
+      "id": "c-java-list",
+      "text": "Java List 表示有序集合，可用 for-each 遍历。",
+      "authority_refs": [3]
+    }
+  ],
+  "snippets": {
+    "typescript": "const names = [\"Ada\", \"Grace\", \"Linus\"];\n\nconst upper = names.map((n) => n.toUpperCase());\nfor (const n of upper) {\n  console.log(n);\n}",
+    "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tnames := []string{\"Ada\", \"Grace\", \"Linus\"}\n\tfor i, n := range names {\n\t\tfmt.Println(i, n)\n\t}\n}",
+    "python": "names = [\"Ada\", \"Grace\", \"Linus\"]\nupper = [n.upper() for n in names]\nfor n in upper:\n    print(n)",
+    "java": "import java.util.List;\n\npublic final class Demo {\n  public static void main(String[] args) {\n    List<String> names = List.of(\"Ada\", \"Grace\", \"Linus\");\n    for (String n : names) {\n      System.out.println(n.toUpperCase());\n    }\n  }\n}"
+  },
+  "annotations": {
+    "typescript": [
+      { "line": 3, "note": "map：每个元素变成新值" },
+      { "line": 4, "note": "for...of 遍历" }
+    ],
+    "go": [
+      { "line": 7, "note": "range 给出 下标, 元素" }
+    ]
+  },
+  "quizzes": [
+    {
+      "type": "single_choice",
+      "id": "q1",
+      "prompt": "业务代码里最常见的结构之一是？",
+      "options": [
+        { "id": "a", "text": "只有单个数字、从不循环" },
+        { "id": "b", "text": "一堆数据 + 循环/映射处理" },
+        { "id": "c", "text": "只能写递归不能写 for" },
+        { "id": "d", "text": "必须用 goto" }
+      ],
+      "answer_id": "b",
+      "explanation": "列表与遍历是认读高频模式。",
+      "claim_ids": ["c-ts-arr", "c-py-list"]
+    },
+    {
+      "type": "single_choice",
+      "id": "q2",
+      "prompt": "Go 的 for i, n := range names 里 n 是？",
+      "options": [
+        { "id": "a", "text": "永远是第一个元素的指针" },
+        { "id": "b", "text": "当前元素的拷贝值" },
+        { "id": "c", "text": "HTTP 状态码" },
+        { "id": "d", "text": "包名" }
+      ],
+      "answer_id": "b",
+      "explanation": "range 对元素是值拷贝（改 n 不改原切片元素，除非用下标写回）。",
+      "claim_ids": ["c-go-range"]
+    },
+    {
+      "type": "intent",
+      "id": "q3",
+      "prompt": "列表+循环这一模式在干嘛？",
+      "reference_answer": "把多个值放一起，再挨个（或映射）处理。",
+      "keywords": ["多个", "遍历", "循环", "列表", "处理"],
+      "explanation": "批量处理数据。"
+    }
+  ],
+  "risk_notes": [
+    "循环里改正在遍历的集合容易翻车。",
+    "Go range 闭包捕获循环变量是经典坑（版本与写法相关，认读时要敏感）。"
+  ]
+}

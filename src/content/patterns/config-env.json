@@ -1,0 +1,114 @@
+{
+  "id": "config-env",
+  "title": "⑬ 配置与环境变量",
+  "summary": "上阵：密钥和地址从哪来。认读时找 os.Getenv / process.env，别把密钥写死在代码里。",
+  "order": 13,
+  "stage": "application",
+  "level": "L3",
+  "tags": ["config", "env", "ops", "cross-stack"],
+  "status": "verified",
+  "languages": ["go", "typescript", "python"],
+  "doc_versions": {
+    "go": "1.22+",
+    "typescript": "5.x",
+    "python": "3.12"
+  },
+  "prerequisites": ["functions-basics", "modules-imports"],
+  "scan_order": [
+    "配置键名是什么（环境变量名）",
+    "缺省值/是否必填",
+    "有没有把密钥硬编码进仓库"
+  ],
+  "intent": "从环境读取会随部署变化的配置（地址、密钥开关），而不是写死在源码里。",
+  "authorities": [
+    {
+      "source": "official",
+      "title": "Go os — Getenv",
+      "url": "https://pkg.go.dev/os#Getenv",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "Getenv 获取环境变量；不存在时返回空字符串。"
+    },
+    {
+      "source": "official",
+      "title": "Node.js process — process.env (via TS running on Node)",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "本课用类型描述配置形状；运行时从环境注入字符串配置是常见部署方式（具体 API 以运行时文档为准）。"
+    },
+    {
+      "source": "official",
+      "title": "Python 3 — os.environ",
+      "url": "https://docs.python.org/3/library/os.html#os.environ",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "os.environ 映射进程环境变量。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-go-getenv",
+      "text": "Go 可用 os.Getenv 读取环境变量。",
+      "authority_refs": [0]
+    },
+    {
+      "id": "c-cfg-shape",
+      "text": "用类型/结构描述配置字段，有助于认清需要哪些键。",
+      "authority_refs": [1]
+    },
+    {
+      "id": "c-py-environ",
+      "text": "Python 通过 os.environ 访问环境变量。",
+      "authority_refs": [2]
+    }
+  ],
+  "snippets": {
+    "go": "package conf\n\nimport \"os\"\n\ntype Config struct {\n\tAPIBase string\n\tToken   string\n}\n\nfunc Load() Config {\n\treturn Config{\n\t\tAPIBase: os.Getenv(\"API_BASE\"),\n\t\tToken:   os.Getenv(\"API_TOKEN\"),\n\t}\n}",
+    "typescript": "type Config = {\n  apiBase: string;\n  token: string;\n};\n\nexport function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {\n  return {\n    apiBase: env.API_BASE ?? \"\",\n    token: env.API_TOKEN ?? \"\",\n  };\n}",
+    "python": "import os\nfrom dataclasses import dataclass\n\n@dataclass\nclass Config:\n    api_base: str\n    token: str\n\ndef load() -> Config:\n    return Config(\n        api_base=os.environ.get(\"API_BASE\", \"\"),\n        token=os.environ.get(\"API_TOKEN\", \"\"),\n    )"
+  },
+  "annotations": {
+    "go": [{ "line": 12, "note": "从环境读，不写死密钥" }],
+    "python": [{ "line": 12, "note": "get 带默认空串" }]
+  },
+  "quizzes": [
+    {
+      "type": "single_choice",
+      "id": "q1",
+      "prompt": "密钥写在源码常量里，主要问题是？",
+      "options": [
+        { "id": "a", "text": "编译会更快" },
+        { "id": "b", "text": "容易进 Git，泄露且难按环境切换" },
+        { "id": "c", "text": "TypeScript 不允许字符串" },
+        { "id": "d", "text": "Go 会自动加密" }
+      ],
+      "answer_id": "b",
+      "explanation": "配置外置是基本安全与部署习惯。",
+      "claim_ids": ["c-go-getenv", "c-py-environ"]
+    },
+    {
+      "type": "single_choice",
+      "id": "q2",
+      "prompt": "Go 读环境变量常用？",
+      "options": [
+        { "id": "a", "text": "os.Getenv" },
+        { "id": "b", "text": "v-model" },
+        { "id": "c", "text": "useState" },
+        { "id": "d", "text": "Optional.of" }
+      ],
+      "answer_id": "a",
+      "explanation": "标准库 os.Getenv。",
+      "claim_ids": ["c-go-getenv"]
+    },
+    {
+      "type": "intent",
+      "id": "q3",
+      "prompt": "配置/环境变量模式一句话？",
+      "reference_answer": "会变的地址和密钥从环境读，别写死在代码里。",
+      "keywords": ["环境", "配置", "密钥", "部署"],
+      "explanation": "随环境变化。"
+    }
+  ],
+  "risk_notes": [
+    "AI 常把示例 Token 写进代码。",
+    "空字符串默认值可能让错误很晚才暴露——认读时看有没有校验必填。"
+  ]
+}

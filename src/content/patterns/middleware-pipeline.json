@@ -1,0 +1,116 @@
+{
+  "id": "middleware-pipeline",
+  "title": "⑨ 中间件 / 管道",
+  "summary": "上阵：请求前后多包几层（鉴权、日志、CORS）。认读时找「谁包住了 handler」。",
+  "order": 9,
+  "stage": "application",
+  "level": "L3",
+  "tags": ["middleware", "http", "pipeline", "backend"],
+  "status": "verified",
+  "languages": ["go", "typescript", "python"],
+  "doc_versions": {
+    "go": "1.22+",
+    "typescript": "5.x",
+    "python": "3.12"
+  },
+  "prerequisites": ["functions-basics", "http-handler"],
+  "scan_order": [
+    "真正的业务 handler 在哪",
+    "外面包了哪些中间件/装饰函数",
+    "顺序：谁先执行、谁最后执行、错误谁处理"
+  ],
+  "intent": "在核心处理前后插入可复用的横切逻辑（日志、鉴权等），组成管道。",
+  "authorities": [
+    {
+      "source": "official",
+      "title": "Go net/http — Handler / ServeMux patterns",
+      "url": "https://pkg.go.dev/net/http#Handler",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "Handler 处理 HTTP 请求；可用包装 Handler 的函数实现中间件风格链路。"
+    },
+    {
+      "source": "official",
+      "title": "TypeScript Handbook — More on Functions",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "高阶函数可接收并返回函数；中间件常表现为包装下一个处理函数。"
+    },
+    {
+      "source": "official",
+      "title": "Python 3 — Functional Programming HOWTO (decorators idea) / callable chain",
+      "url": "https://docs.python.org/3/howto/functional.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "函数可作为参数与返回值；装饰器/包装是常见的横切扩展方式。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-go-handler-wrap",
+      "text": "Go 常通过包装 http.Handler 在调用前后插入逻辑，形成中间件链。",
+      "authority_refs": [0]
+    },
+    {
+      "id": "c-ts-hof",
+      "text": "TypeScript/JS 里中间件多为接收 next 的高阶函数，再交给框架挂载。",
+      "authority_refs": [1]
+    },
+    {
+      "id": "c-py-wrap",
+      "text": "Python 可用包装函数/装饰器在调用前后插入逻辑。",
+      "authority_refs": [2]
+    }
+  ],
+  "snippets": {
+    "go": "package api\n\nimport (\n\t\"log\"\n\t\"net/http\"\n)\n\nfunc withLog(next http.Handler) http.Handler {\n\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tlog.Println(r.Method, r.URL.Path)\n\t\tnext.ServeHTTP(w, r)\n\t})\n}\n\nfunc hello(w http.ResponseWriter, r *http.Request) {\n\tw.Write([]byte(\"ok\"))\n}\n\n// http.Handle(\"/hello\", withLog(http.HandlerFunc(hello)))",
+    "typescript": "type Req = { path: string };\ntype Res = { body: string };\ntype Handler = (req: Req) => Res;\n\nfunction withLog(next: Handler): Handler {\n  return (req) => {\n    console.log(\"hit\", req.path);\n    return next(req);\n  };\n}\n\nconst hello: Handler = () => ({ body: \"ok\" });\nconst app = withLog(hello);\n// app({ path: \"/hello\" })",
+    "python": "from collections.abc import Callable\n\nHandler = Callable[[str], str]\n\ndef with_log(next_fn: Handler) -> Handler:\n    def wrapped(path: str) -> str:\n        print(\"hit\", path)\n        return next_fn(path)\n\n    return wrapped\n\ndef hello(path: str) -> str:\n    return \"ok\"\n\napp = with_log(hello)\n# app(\"/hello\")"
+  },
+  "annotations": {
+    "go": [
+      { "line": 8, "note": "接收 next，返回新 Handler" },
+      { "line": 11, "note": "先日志，再交给真正业务" }
+    ]
+  },
+  "quizzes": [
+    {
+      "type": "single_choice",
+      "id": "q1",
+      "prompt": "中间件认读时最关键的是？",
+      "options": [
+        { "id": "a", "text": "只看 CSS" },
+        { "id": "b", "text": "业务 handler 在哪、外面包了谁、执行顺序" },
+        { "id": "c", "text": "变量名是否押韵" },
+        { "id": "d", "text": "有没有用 tab" }
+      ],
+      "answer_id": "b",
+      "explanation": "横切逻辑挂在链上，顺序决定鉴权/日志是否生效。",
+      "claim_ids": ["c-go-handler-wrap"]
+    },
+    {
+      "type": "single_choice",
+      "id": "q2",
+      "prompt": "withLog(next) 这种写法本质是？",
+      "options": [
+        { "id": "a", "text": "删除 next" },
+        { "id": "b", "text": "用新函数包住 next，前后加逻辑" },
+        { "id": "c", "text": "编译器插件" },
+        { "id": "d", "text": "数据库事务" }
+      ],
+      "answer_id": "b",
+      "explanation": "包装/高阶函数是中间件的认读模型。",
+      "claim_ids": ["c-ts-hof", "c-py-wrap"]
+    },
+    {
+      "type": "intent",
+      "id": "q3",
+      "prompt": "中间件管道一句话？",
+      "reference_answer": "在核心处理前后插入可复用步骤，串成一条调用链。",
+      "keywords": ["前后", "包装", "链", "横切", "handler", "日志", "鉴权"],
+      "explanation": "横切关注点。"
+    }
+  ],
+  "risk_notes": [
+    "中间件顺序反了会导致未鉴权就进业务。",
+    "AI 常漏调用 next，请求卡死或业务不跑。"
+  ]
+}

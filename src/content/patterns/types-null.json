@@ -1,0 +1,133 @@
+{
+  "id": "types-null",
+  "title": "⑥ 类型与「空」",
+  "summary": "打底加餐：类型写在哪、null/nil/None/Optional 长啥样。读 AI 代码时先分清「有值」和「没值」。",
+  "order": 6,
+  "stage": "bridge",
+  "level": "L2",
+  "tags": ["types", "null", "optional", "cross-stack", "进阶"],
+  "status": "verified",
+  "languages": ["typescript", "go", "python", "java"],
+  "doc_versions": {
+    "typescript": "5.x",
+    "go": "1.22+",
+    "python": "3.12",
+    "java": "21"
+  },
+  "prerequisites": ["functions-basics"],
+  "scan_order": [
+    "变量/参数旁有没有类型标注",
+    "有没有 null / undefined / nil / None 可能",
+    "调用前有没有判空或 Optional 拆包"
+  ],
+  "intent": "说清楚「这个格子里装什么」以及「可能没有值」时怎么表示、怎么安全使用。",
+  "authorities": [
+    {
+      "source": "official",
+      "title": "TypeScript Handbook — Everyday Types (null and undefined)",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#null-and-undefined",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "null 与 undefined 在 TypeScript 中有独立类型；严格空值检查下需先收窄再使用。"
+    },
+    {
+      "source": "official",
+      "title": "A Tour of Go — Zero values",
+      "url": "https://go.dev/tour/basics/12",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "未赋初值的变量有零值；指针、切片、map、channel、函数、interface 的零值是 nil。"
+    },
+    {
+      "source": "official",
+      "title": "Python 3 — Data model (None)",
+      "url": "https://docs.python.org/3/library/constants.html#None",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "None 是常用的「无值」单例对象；类型标注可用 X | None 或 Optional[X]。"
+    },
+    {
+      "source": "official",
+      "title": "The Java Tutorials — The Numbers Classes / Optional overview via language basics",
+      "url": "https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "Optional 用于可能缺席的返回值容器；仍需正确使用，不能替代所有 null 纪律。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-ts-null",
+      "text": "TypeScript 中 null/undefined 可出现在联合类型里；严格模式下使用前通常要做空值收窄。",
+      "authority_refs": [0]
+    },
+    {
+      "id": "c-go-nil",
+      "text": "Go 中多种引用类型的零值是 nil；未初始化变量有确定的零值。",
+      "authority_refs": [1]
+    },
+    {
+      "id": "c-py-none",
+      "text": "Python 用 None 表示无值；类型标注可写 str | None 等形式。",
+      "authority_refs": [2]
+    },
+    {
+      "id": "c-java-opt",
+      "text": "Java 可用 Optional 表达「可能没有」的返回值，但项目中仍常见 null。",
+      "authority_refs": [3]
+    }
+  ],
+  "snippets": {
+    "typescript": "type User = { id: string; name: string };\n\nfunction findUser(id: string): User | null {\n  if (id === \"\") return null;\n  return { id, name: \"Ada\" };\n}\n\nconst u = findUser(\"42\");\nif (u === null) {\n  console.log(\"没找到\");\n} else {\n  console.log(u.name); // 收窄后才能安心用\n}",
+    "go": "package users\n\ntype User struct {\n\tID   string\n\tName string\n}\n\n// 指针 nil 常表示「没有」\nfunc FindUser(id string) *User {\n\tif id == \"\" {\n\t\treturn nil\n\t}\n\treturn &User{ID: id, Name: \"Ada\"}\n}\n\n// u := FindUser(\"42\")\n// if u == nil { /* 没有 */ }",
+    "python": "from __future__ import annotations\n\n\ndef find_user(user_id: str) -> dict[str, str] | None:\n    if not user_id:\n        return None\n    return {\"id\": user_id, \"name\": \"Ada\"}\n\n\nu = find_user(\"42\")\nif u is None:\n    print(\"没找到\")\nelse:\n    print(u[\"name\"])",
+    "java": "import java.util.Optional;\n\npublic final class Users {\n  public record User(String id, String name) {}\n\n  public static Optional<User> findUser(String id) {\n    if (id == null || id.isEmpty()) {\n      return Optional.empty();\n    }\n    return Optional.of(new User(id, \"Ada\"));\n  }\n\n  // findUser(\"42\").ifPresent(u -> System.out.println(u.name()));\n}"
+  },
+  "annotations": {
+    "typescript": [
+      { "line": 3, "note": "返回 User | null：可能没有" },
+      { "line": 10, "note": "先判 null 再读字段" }
+    ],
+    "go": [
+      { "line": 8, "note": "*User 指针；没找到返回 nil" }
+    ]
+  },
+  "quizzes": [
+    {
+      "type": "single_choice",
+      "id": "q1",
+      "prompt": "读代码时看到「可能没有值」，你优先确认什么？",
+      "options": [
+        { "id": "a", "text": "字体颜色" },
+        { "id": "b", "text": "用什么表示空、用之前有没有判断" },
+        { "id": "c", "text": "作者星座" },
+        { "id": "d", "text": "只看函数名长度" }
+      ],
+      "answer_id": "b",
+      "explanation": "空值是 Bug 温床；先认表示方式再看判空。",
+      "claim_ids": ["c-ts-null", "c-go-nil"]
+    },
+    {
+      "type": "single_choice",
+      "id": "q2",
+      "prompt": "Go 示例里「没找到用户」通常返回？",
+      "options": [
+        { "id": "a", "text": "空字符串 User{}" },
+        { "id": "b", "text": "nil 指针" },
+        { "id": "c", "text": "抛 Exception" },
+        { "id": "d", "text": "Optional.empty 关键字（Go 语法）" }
+      ],
+      "answer_id": "b",
+      "explanation": "本课示例用 *User + nil 表示缺失。",
+      "claim_ids": ["c-go-nil"]
+    },
+    {
+      "type": "intent",
+      "id": "q3",
+      "prompt": "一句话：类型和「空」在认读时为什么重要？",
+      "reference_answer": "知道装什么、会不会没有，才知道哪里要判空、哪里会 NPE/崩。",
+      "keywords": ["空", "类型", "判", "没有", "null", "nil"],
+      "explanation": "抓住「有没有值」即可。"
+    }
+  ],
+  "risk_notes": [
+    "AI 常漏判空，或把 Go nil 和 Java null 混着写注释。",
+    "TypeScript 关掉 strictNullChecks 会让很多雷看不见。"
+  ]
+}

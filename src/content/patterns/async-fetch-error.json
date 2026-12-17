@@ -1,0 +1,170 @@
+{
+  "id": "async-fetch-error",
+  "title": "④ 远程拉数据（会翻车）",
+  "summary": "上阵课：六语言对照「请求 + 成功/失败」。要会 ③ 的错误通道，再看异步和界面写回。",
+  "order": 4,
+  "stage": "application",
+  "level": "L3",
+  "tags": ["async", "http", "error-handling", "cross-stack", "进阶"],
+  "status": "verified",
+  "languages": ["typescript", "vue", "react", "go", "python", "java"],
+  "doc_versions": {
+    "typescript": "5.x",
+    "vue": "3.x",
+    "react": "19 docs",
+    "go": "1.22+",
+    "python": "3.12",
+    "java": "21"
+  },
+  "prerequisites": ["functions-basics", "error-channels"],
+  "scan_order": [
+    "请求从哪发出去",
+    "成功时数据落到哪",
+    "失败怎么告诉上层/界面（别吞）"
+  ],
+  "intent": "远程拿数据：成功用结果，失败要让人知道。",
+  "authorities": [
+    {
+      "source": "official",
+      "title": "TypeScript Handbook — Everyday Types (Promise / async context)",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "TypeScript 为异步值提供 Promise 类型，async 函数返回 Promise。"
+    },
+    {
+      "source": "official",
+      "title": "Vue 3 — Fetching Data (Reactivity / composition patterns)",
+      "url": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "组合式 API 用 ref 持有可变状态；异步结果应写入响应式引用以便视图更新。"
+    },
+    {
+      "source": "official",
+      "title": "React — Synchronizing with Effects / You Might Not Need an Effect",
+      "url": "https://react.dev/learn/synchronizing-with-effects",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "Effect 用于与外部系统同步；数据请求常在 Effect 中发起并在清理或忽略过期响应时注意竞态。"
+    },
+    {
+      "source": "official",
+      "title": "Effective Go — Errors",
+      "url": "https://go.dev/doc/effective_go#errors",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "Go 用 error 值表示失败；库应返回 error，调用方应检查 err。"
+    },
+    {
+      "source": "official",
+      "title": "Python 3 docs — Errors and Exceptions",
+      "url": "https://docs.python.org/3/tutorial/errors.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "异常用 try/except 处理；未捕获的异常会向上传播并中断当前流程。"
+    },
+    {
+      "source": "official",
+      "title": "The Java Tutorials — Catching and Handling Exceptions",
+      "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/handling.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "Java 用 try-catch 处理异常；也可将检查型异常声明在方法签名中向上抛出。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-ts-async",
+      "text": "TypeScript/JavaScript 中 async 函数返回 Promise，失败通常以 rejected Promise 或抛出的异常表现。",
+      "authority_refs": [0]
+    },
+    {
+      "id": "c-vue-ref",
+      "text": "Vue 3 组合式 API 常用 ref 保存异步结果与错误，供模板或其它逻辑读取。",
+      "authority_refs": [1]
+    },
+    {
+      "id": "c-react-effect",
+      "text": "React 中与外部数据源同步的请求常放在 Effect 中，并需处理组件卸载或依赖变化导致的过期响应。",
+      "authority_refs": [2]
+    },
+    {
+      "id": "c-go-err",
+      "text": "Go 惯例将 error 作为最后返回值；调用方用 if err != nil 处理失败。",
+      "authority_refs": [3]
+    },
+    {
+      "id": "c-py-exc",
+      "text": "Python 用 try/except 捕获异常；HTTP 客户端失败通常抛出异常而非错误码返回值。",
+      "authority_refs": [4]
+    },
+    {
+      "id": "c-java-exc",
+      "text": "Java 用异常表示许多失败路径；调用方可 catch 或继续向上抛出。",
+      "authority_refs": [5]
+    }
+  ],
+  "snippets": {
+    "typescript": "export type User = { id: string; name: string };\n\nexport async function fetchUser(id: string): Promise<User> {\n  const res = await fetch(`/api/users/${id}`);\n  if (!res.ok) {\n    throw new Error(`HTTP ${res.status}`);\n  }\n  return (await res.json()) as User;\n}\n\n// caller\ntry {\n  const user = await fetchUser(\"42\");\n  console.log(user.name);\n} catch (e) {\n  console.error(\"load failed\", e);\n}",
+    "vue": "<script setup lang=\"ts\">\nimport { ref, onMounted } from \"vue\";\n\ntype User = { id: string; name: string };\n\nconst user = ref<User | null>(null);\nconst error = ref<string | null>(null);\nconst loading = ref(false);\n\nasync function load(id: string) {\n  loading.value = true;\n  error.value = null;\n  try {\n    const res = await fetch(`/api/users/${id}`);\n    if (!res.ok) throw new Error(`HTTP ${res.status}`);\n    user.value = (await res.json()) as User;\n  } catch (e) {\n    error.value = e instanceof Error ? e.message : \"unknown\";\n  } finally {\n    loading.value = false;\n  }\n}\n\nonMounted(() => load(\"42\"));\n</script>",
+    "react": "import { useEffect, useState } from \"react\";\n\ntype User = { id: string; name: string };\n\nexport function UserCard({ id }: { id: string }) {\n  const [user, setUser] = useState<User | null>(null);\n  const [error, setError] = useState<string | null>(null);\n\n  useEffect(() => {\n    let cancelled = false;\n    setError(null);\n    fetch(`/api/users/${id}`)\n      .then(async (res) => {\n        if (!res.ok) throw new Error(`HTTP ${res.status}`);\n        return (await res.json()) as User;\n      })\n      .then((data) => {\n        if (!cancelled) setUser(data);\n      })\n      .catch((e: unknown) => {\n        if (!cancelled) setError(e instanceof Error ? e.message : \"unknown\");\n      });\n    return () => {\n      cancelled = true;\n    };\n  }, [id]);\n\n  if (error) return <p>Error: {error}</p>;\n  if (!user) return <p>Loading…</p>;\n  return <p>{user.name}</p>;\n}",
+    "go": "package users\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"net/http\"\n)\n\ntype User struct {\n\tID   string `json:\"id\"`\n\tName string `json:\"name\"`\n}\n\nfunc FetchUser(client *http.Client, id string) (User, error) {\n\tres, err := client.Get(\"https://api.example.com/users/\" + id)\n\tif err != nil {\n\t\treturn User{}, err\n\t}\n\tdefer res.Body.Close()\n\tif res.StatusCode != http.StatusOK {\n\t\treturn User{}, fmt.Errorf(\"http %d\", res.StatusCode)\n\t}\n\tvar u User\n\tif err := json.NewDecoder(res.Body).Decode(&u); err != nil {\n\t\treturn User{}, err\n\t}\n\treturn u, nil\n}\n\n// caller:\n// u, err := FetchUser(http.DefaultClient, \"42\")\n// if err != nil { /* handle */ }",
+    "python": "from __future__ import annotations\n\nimport urllib.error\nimport urllib.request\nimport json\nfrom typing import TypedDict\n\n\nclass User(TypedDict):\n    id: str\n    name: str\n\n\ndef fetch_user(user_id: str) -> User:\n    url = f\"https://api.example.com/users/{user_id}\"\n    try:\n        with urllib.request.urlopen(url) as resp:\n            if resp.status != 200:\n                raise RuntimeError(f\"http {resp.status}\")\n            return json.loads(resp.read().decode())\n    except urllib.error.URLError as e:\n        raise RuntimeError(\"request failed\") from e\n\n\n# caller\ntry:\n    user = fetch_user(\"42\")\n    print(user[\"name\"])\nexcept RuntimeError as e:\n    print(\"load failed\", e)",
+    "java": "import java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\nimport java.net.http.HttpResponse;\n\npublic final class Users {\n  public record User(String id, String name) {}\n\n  public static User fetchUser(HttpClient client, String id) throws Exception {\n    HttpRequest req = HttpRequest.newBuilder()\n        .uri(URI.create(\"https://api.example.com/users/\" + id))\n        .GET()\n        .build();\n    HttpResponse<String> res = client.send(req, HttpResponse.BodyHandlers.ofString());\n    if (res.statusCode() != 200) {\n      throw new IllegalStateException(\"http \" + res.statusCode());\n    }\n    // 生产中请用 JSON 库解析；此处仅示意成功路径与错误分支\n    return new User(id, res.body());\n  }\n\n  // caller:\n  // try { User u = fetchUser(HttpClient.newHttpClient(), \"42\"); }\n  // catch (Exception e) { /* handle */ }\n}"
+  },
+  "annotations": {
+    "typescript": [
+      { "line": 3, "note": "async 函数：返回 Promise，内部可用 await" },
+      { "line": 5, "note": "非 2xx 时主动 throw，把失败变成 rejected Promise" },
+      { "line": 12, "note": "调用方 try/catch 处理失败" }
+    ],
+    "go": [
+      { "line": 14, "note": "Get 的 error：网络层失败" },
+      { "line": 18, "note": "非 200 转成 error 返回值" },
+      { "line": 22, "note": "解码失败同样返回 error" }
+    ],
+    "react": [
+      { "line": 10, "note": "Effect 依赖 id，id 变化会重新请求" },
+      { "line": 11, "note": "cancelled 防止过期响应写回状态" },
+      { "line": 22, "note": "清理函数：卸载或依赖变化时置位" }
+    ]
+  },
+  "quizzes": [
+    {
+      "type": "single_choice",
+      "id": "q1",
+      "prompt": "Go 示例中，失败是如何交给调用方的？",
+      "options": [
+        { "id": "a", "text": "抛出异常，调用方必须 catch" },
+        { "id": "b", "text": "作为最后返回值 error，调用方应检查 err != nil" },
+        { "id": "c", "text": "写入全局变量" },
+        { "id": "d", "text": "返回 null User" }
+      ],
+      "answer_id": "b",
+      "explanation": "与 Effective Go 一致：error 作为返回值显式传递。",
+      "claim_ids": ["c-go-err"]
+    },
+    {
+      "type": "single_choice",
+      "id": "q2",
+      "prompt": "React 示例里 cancelled 标志主要防止什么问题？",
+      "options": [
+        { "id": "a", "text": "CSS 不生效" },
+        { "id": "b", "text": "过期的异步响应对已卸载或过期的请求写回 state" },
+        { "id": "c", "text": "TypeScript 类型报错" },
+        { "id": "d", "text": "HTTP 状态码不是 200" }
+      ],
+      "answer_id": "b",
+      "explanation": "Effect 清理时置 cancelled，避免竞态写回。参见 React 关于 Effect 与外部同步的说明。",
+      "claim_ids": ["c-react-effect"]
+    },
+    {
+      "type": "intent",
+      "id": "q3",
+      "prompt": "用一句话概括本模式的业务意图（不要抄代码）。",
+      "reference_answer": "从远程拉取用户数据，成功则使用结果，失败则显式报错/展示错误。",
+      "keywords": ["远程", "请求", "错误", "成功", "数据", "失败", "fetch", "error"],
+      "explanation": "抓住「远程获取 + 显式错误处理」即可，不必提具体 API 名。"
+    }
+  ],
+  "risk_notes": [
+    "AI 生成代码常吞掉错误（空 catch）或忽略 HTTP 非 2xx。",
+    "React/Vue 异步写回状态时注意卸载与竞态。",
+    "Go 忘记检查 err 是高发 bug。"
+  ]
+}

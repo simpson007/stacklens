@@ -1,0 +1,118 @@
+{
+  "id": "logging-observability",
+  "title": "⑮ 日志：出了事怎么留痕",
+  "summary": "融会：log 不是 print 玩。认读时看日志级别、关键字段、是否泄露密钥。",
+  "order": 15,
+  "stage": "synthesis",
+  "level": "L3",
+  "tags": ["logging", "ops", "cross-stack"],
+  "status": "verified",
+  "languages": ["go", "python", "typescript"],
+  "doc_versions": {
+    "go": "1.22+",
+    "python": "3.12",
+    "typescript": "5.x"
+  },
+  "prerequisites": ["functions-basics", "error-channels"],
+  "scan_order": [
+    "在哪些分支打了日志（成功/失败）",
+    "级别是什么（info/error）",
+    "有没有把 token、密码打进日志"
+  ],
+  "intent": "把运行时关键事件记录下来，便于排障；失败路径尤其要留痕。",
+  "authorities": [
+    {
+      "source": "official",
+      "title": "Go log package",
+      "url": "https://pkg.go.dev/log",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "log 包提供简单的日志记录设施。"
+    },
+    {
+      "source": "official",
+      "title": "Python 3 — logging",
+      "url": "https://docs.python.org/3/library/logging.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "logging 模块提供灵活的事件日志记录；支持级别与处理器。"
+    },
+    {
+      "source": "official",
+      "title": "TypeScript Handbook — More on Functions",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "可把日志封装为函数；运行时具体 logger 因平台而异，认读关注调用点与内容。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-go-log",
+      "text": "Go 标准库 log 可输出带前缀的日志行。",
+      "authority_refs": [0]
+    },
+    {
+      "id": "c-py-logging",
+      "text": "Python logging 支持按级别记录事件。",
+      "authority_refs": [1]
+    },
+    {
+      "id": "c-log-callsite",
+      "text": "认读时重点看日志调用点与记录内容，而非某一家 logger 品牌。",
+      "authority_refs": [2]
+    }
+  ],
+  "snippets": {
+    "go": "package api\n\nimport (\n\t\"log\"\n\t\"net/http\"\n)\n\nfunc GetUser(w http.ResponseWriter, r *http.Request) {\n\tid := r.PathValue(\"id\")\n\tif id == \"\" {\n\t\tlog.Println(\"missing id\") // 失败留痕\n\t\thttp.Error(w, \"bad request\", 400)\n\t\treturn\n\t}\n\tlog.Printf(\"get user %s\", id)\n\tw.Write([]byte(`{\"ok\":true}`))\n}",
+    "python": "import logging\n\nlog = logging.getLogger(__name__)\n\ndef load_user(user_id: str) -> dict | None:\n    if not user_id:\n        log.warning(\"empty user_id\")\n        return None\n    log.info(\"load user %s\", user_id)\n    return {\"id\": user_id}",
+    "typescript": "function logInfo(msg: string, fields?: Record<string, string>) {\n  console.log(JSON.stringify({ level: \"info\", msg, ...fields }));\n}\n\nexport async function load(id: string) {\n  if (!id) {\n    logInfo(\"missing id\");\n    return null;\n  }\n  logInfo(\"load\", { id });\n  return { id };\n}"
+  },
+  "annotations": {
+    "go": [
+      { "line": 11, "note": "错误分支先 log 再返回" }
+    ],
+    "python": [
+      { "line": 7, "note": "warning 级别" }
+    ]
+  },
+  "quizzes": [
+    {
+      "type": "single_choice",
+      "id": "q1",
+      "prompt": "读日志相关代码时优先看？",
+      "options": [
+        { "id": "a", "text": "失败分支有没有留痕、有没有打出密钥" },
+        { "id": "b", "text": "日志库 logo 好不好看" },
+        { "id": "c", "text": "是否必须用 emoji" },
+        { "id": "d", "text": "能否替代所有测试" }
+      ],
+      "answer_id": "a",
+      "explanation": "可观测与安全。",
+      "claim_ids": ["c-log-callsite"]
+    },
+    {
+      "type": "single_choice",
+      "id": "q2",
+      "prompt": "Python 示例 log.warning 表示？",
+      "options": [
+        { "id": "a", "text": "比 info 更值得注意的问题信号" },
+        { "id": "b", "text": "编译错误" },
+        { "id": "c", "text": "一定崩溃" },
+        { "id": "d", "text": "删除数据库" }
+      ],
+      "answer_id": "a",
+      "explanation": "日志级别表达严重程度。",
+      "claim_ids": ["c-py-logging"]
+    },
+    {
+      "type": "intent",
+      "id": "q3",
+      "prompt": "日志模式一句话？",
+      "reference_answer": "在关键路径留下可检索的运行痕迹，方便排障且不泄露秘密。",
+      "keywords": ["痕迹", "排障", "失败", "级别", "密钥"],
+      "explanation": "可观测性入门。"
+    }
+  ],
+  "risk_notes": [
+    "AI 常 log 整个 request 含 Authorization。",
+    "只有成功路径打日志，失败时两眼一抹黑。"
+  ]
+}

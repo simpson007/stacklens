@@ -1,0 +1,134 @@
+{
+  "id": "error-channels",
+  "title": "③ 失败往哪走",
+  "summary": "搭桥课：Go 的 err、Python/Java 的异常、TS 的 Result。修 Bug 先找这条通道。",
+  "order": 3,
+  "stage": "bridge",
+  "level": "L2",
+  "tags": ["error-handling", "cross-stack", "bug-reading", "进阶"],
+  "status": "verified",
+  "languages": ["typescript", "go", "python", "java"],
+  "doc_versions": {
+    "typescript": "5.x",
+    "go": "1.22+",
+    "python": "3.12",
+    "java": "21"
+  },
+  "prerequisites": ["functions-basics"],
+  "scan_order": [
+    "哪里可能翻车（读文件、解析、校验）",
+    "失败是 error 返回值、throw，还是 ok 字段",
+    "谁接住了？有没有被空 catch 吞掉"
+  ],
+  "intent": "失败要看得见：返回错误或抛异常，别假装成功。",
+  "authorities": [
+    {
+      "source": "official",
+      "title": "Effective Go — Errors",
+      "url": "https://go.dev/doc/effective_go#errors",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "错误是值；用 error 接口表示并返回给调用方检查。"
+    },
+    {
+      "source": "official",
+      "title": "Python 3 — Errors and Exceptions",
+      "url": "https://docs.python.org/3/tutorial/errors.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "语法错误与异常不同；异常可用 try/except 处理。"
+    },
+    {
+      "source": "official",
+      "title": "The Java Tutorials — What Is an Exception?",
+      "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/definition.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "异常是事件，打断正常指令流；由运行时创建并抛出。"
+    },
+    {
+      "source": "official",
+      "title": "TypeScript Handbook — Narrowing (control flow on unions)",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "联合类型可通过控制流收窄；可用类型表达成功/失败形态。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-go-error-value",
+      "text": "Go 将错误视为值（error 接口），通常作为返回值传递。",
+      "authority_refs": [0]
+    },
+    {
+      "id": "c-py-try",
+      "text": "Python 运行时错误以异常形式出现，用 try/except 处理。",
+      "authority_refs": [1]
+    },
+    {
+      "id": "c-java-throw",
+      "text": "Java 用异常对象表示许多错误条件，可 throw 并由 catch 处理。",
+      "authority_refs": [2]
+    },
+    {
+      "id": "c-ts-union",
+      "text": "TypeScript 可用联合类型等静态类型表达「成功 | 失败」结果形态（配合收窄）。",
+      "authority_refs": [3]
+    }
+  ],
+  "snippets": {
+    "typescript": "type Ok<T> = { ok: true; value: T };\ntype Err = { ok: false; error: string };\ntype Result<T> = Ok<T> | Err;\n\nfunction parseAge(raw: string): Result<number> {\n  const n = Number(raw);\n  if (!Number.isFinite(n) || n < 0) {\n    return { ok: false, error: \"invalid age\" };\n  }\n  return { ok: true, value: n };\n}\n\nconst r = parseAge(\"x\");\nif (!r.ok) {\n  console.error(r.error);\n} else {\n  console.log(r.value);\n}",
+    "go": "package age\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n)\n\nfunc ParseAge(raw string) (int, error) {\n\tn, err := strconv.Atoi(raw)\n\tif err != nil {\n\t\treturn 0, fmt.Errorf(\"parse age: %w\", err)\n\t}\n\tif n < 0 {\n\t\treturn 0, fmt.Errorf(\"negative age\")\n\t}\n\treturn n, nil\n}",
+    "python": "def parse_age(raw: str) -> int:\n    try:\n        n = int(raw)\n    except ValueError as e:\n        raise ValueError(\"invalid age\") from e\n    if n < 0:\n        raise ValueError(\"negative age\")\n    return n\n\n\ntry:\n    print(parse_age(\"x\"))\nexcept ValueError as e:\n    print(\"failed:\", e)",
+    "java": "public final class Age {\n  public static int parseAge(String raw) {\n    int n;\n    try {\n      n = Integer.parseInt(raw);\n    } catch (NumberFormatException e) {\n      throw new IllegalArgumentException(\"invalid age\", e);\n    }\n    if (n < 0) {\n      throw new IllegalArgumentException(\"negative age\");\n    }\n    return n;\n  }\n}"
+  },
+  "annotations": {
+    "go": [
+      { "line": 8, "note": "返回 (int, error)" },
+      { "line": 11, "note": "%w 包装底层错误，保留错误链" }
+    ],
+    "typescript": [
+      { "line": 4, "note": "Result 联合：成功与失败不同形态" },
+      { "line": 14, "note": "用 r.ok 收窄后才能安全读 value" }
+    ]
+  },
+  "quizzes": [
+    {
+      "type": "single_choice",
+      "id": "q1",
+      "prompt": "修跨语言 bug 时，优先找的是？",
+      "options": [
+        { "id": "a", "text": "颜色主题配置" },
+        { "id": "b", "text": "失败如何表示、谁处理、谁吞掉" },
+        { "id": "c", "text": "是否用了 tab 缩进" },
+        { "id": "d", "text": "README 里的徽章数量" }
+      ],
+      "answer_id": "b",
+      "explanation": "错误通道决定故障如何显现与传播。",
+      "claim_ids": ["c-go-error-value", "c-py-try", "c-java-throw"]
+    },
+    {
+      "type": "single_choice",
+      "id": "q2",
+      "prompt": "TS 示例中 if (!r.ok) 的作用主要是？",
+      "options": [
+        { "id": "a", "text": "网络重试" },
+        { "id": "b", "text": "收窄联合类型，区分失败与成功字段" },
+        { "id": "c", "text": "启动 JVM" },
+        { "id": "d", "text": "声明 Go 的 error 接口" }
+      ],
+      "answer_id": "b",
+      "explanation": "控制流收窄是 TypeScript 处理联合类型的关键手段。",
+      "claim_ids": ["c-ts-union"]
+    },
+    {
+      "type": "intent",
+      "id": "q3",
+      "prompt": "为什么认读代码时要先标出错误通道？",
+      "reference_answer": "因为失败如何表示与处理决定了 bug 表现和调用链上的责任点。",
+      "keywords": ["失败", "错误", "异常", "处理", "调用", "bug", "吞"],
+      "explanation": "与语法细节相比，错误通道更直接影响排障。"
+    }
+  ],
+  "risk_notes": [
+    "空的 catch/except 会吞错误，AI 生成代码高频出现。",
+    "不要把 Java/Python 异常模型硬套到 Go 上。"
+  ]
+}

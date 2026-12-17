@@ -1,0 +1,57 @@
+[
+  {
+    "id": "warm-up-1",
+    "title": "第 1 关 · 热身：认入口",
+    "blurb": "最简单。函数、props、第一眼看哪。建议先学主线 ①②。",
+    "difficulty": 1,
+    "timeLimitSec": 120,
+    "lives": 3,
+    "unlockXp": 0,
+    "tags": ["入门", "扫读"],
+    "questionIds": ["w1-q3", "w1-q1", "w1-q2"]
+  },
+  {
+    "id": "error-radar",
+    "title": "第 2 关 · 错误与空值",
+    "blurb": "失败通道 + 类型与空。建议主线 ③⑥。题从易到难。",
+    "difficulty": 2,
+    "timeLimitSec": 200,
+    "lives": 3,
+    "unlockXp": 40,
+    "tags": ["错误", "空值"],
+    "questionIds": ["er-q3", "tn-q2", "er-q1", "er-q2", "tn-q1", "er-q4"]
+  },
+  {
+    "id": "structure-scan",
+    "title": "第 3 关 · 结构扫读",
+    "blurb": "模块从哪引进来、列表怎么转。建议主线 ⑦⑧。",
+    "difficulty": 2,
+    "timeLimitSec": 160,
+    "lives": 3,
+    "unlockXp": 90,
+    "tags": ["模块", "集合"],
+    "questionIds": ["mi-q1", "mi-q2", "ci-q1", "w1-q1"]
+  },
+  {
+    "id": "async-chaos",
+    "title": "第 4 关 · 异步与管道",
+    "blurb": "请求、竞态、中间件顺序。建议主线 ④⑤⑨。",
+    "difficulty": 3,
+    "timeLimitSec": 260,
+    "lives": 2,
+    "unlockXp": 140,
+    "tags": ["异步", "中间件"],
+    "questionIds": ["ac-q1", "ac-q3", "mw-q1", "ac-q2", "mw-q2", "ac-q4"]
+  },
+  {
+    "id": "boss-cross-stack",
+    "title": "第 5 关 · Boss 融会",
+    "blurb": "综合意图、跨语言、审 AI。建议主线 ⑩ 摸过再来。",
+    "difficulty": 4,
+    "timeLimitSec": 320,
+    "lives": 2,
+    "unlockXp": 220,
+    "tags": ["Boss", "AI 审查"],
+    "questionIds": ["boss-q5", "boss-q4", "ai-q1", "boss-q1", "boss-q3", "ai-q2", "boss-q2"]
+  }
+]

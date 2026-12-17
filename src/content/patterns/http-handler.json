@@ -1,0 +1,131 @@
+{
+  "id": "http-handler",
+  "title": "⑤ 接口：请求进、响应出",
+  "summary": "后端上阵：读 path、写状态码、错误变 4xx/5xx。建议先会函数 + 错误通道 + 一点异步直觉。",
+  "order": 5,
+  "stage": "application",
+  "level": "L3",
+  "tags": ["backend", "http", "go", "python", "java", "进阶"],
+  "status": "verified",
+  "languages": ["go", "python", "java", "typescript"],
+  "doc_versions": {
+    "go": "1.22+",
+    "python": "3.12",
+    "java": "21",
+    "typescript": "5.x"
+  },
+  "prerequisites": ["functions-basics", "error-channels"],
+  "scan_order": [
+    "handler 入口在哪",
+    "参数怎么读出来",
+    "成功/失败各自回什么状态码和 body"
+  ],
+  "intent": "接到 HTTP 请求，办事，再回状态码和内容。",
+  "authorities": [
+    {
+      "source": "official",
+      "title": "Go net/http — HandleFunc / Handler",
+      "url": "https://pkg.go.dev/net/http#HandleFunc",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "Handler 处理 HTTP 请求；HandleFunc 注册适配函数。"
+    },
+    {
+      "source": "official",
+      "title": "Python 3 — http.server (BaseHTTPRequestHandler overview)",
+      "url": "https://docs.python.org/3/library/http.server.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "标准库提供处理 HTTP 请求的基础机制（教学用简单 handler 模型）。"
+    },
+    {
+      "source": "official",
+      "title": "Java HttpServer — com.sun.net.httpserver overview",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/package-summary.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "JDK 提供轻量 HttpServer 与 HttpHandler 接口处理请求交换。"
+    },
+    {
+      "source": "official",
+      "title": "TypeScript Handbook — More on Functions",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "TS 可对函数参数与返回类型建模；本课 TS 片段仅用类型表达「请求 → 状态码与 body」结构，具体 HTTP 运行时以对应平台文档为准。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-go-handler",
+      "text": "Go 标准库用 Handler / HandleFunc 将路径关联到处理函数，函数接收 ResponseWriter 与 Request。",
+      "authority_refs": [0]
+    },
+    {
+      "id": "c-py-http",
+      "text": "Python 标准库 http.server 提供基础 HTTP 服务与 handler 模型（生产中多用框架，但认读结构相似）。",
+      "authority_refs": [1]
+    },
+    {
+      "id": "c-java-httpserver",
+      "text": "Java JDK HttpServer 通过 HttpHandler 处理 HttpExchange（请求/响应）。",
+      "authority_refs": [2]
+    },
+    {
+      "id": "c-ts-shape",
+      "text": "与语言无关的 handler 形态是：读请求 → 业务 → 返回状态码与正文（具体 API 随运行时变化）。",
+      "authority_refs": [3]
+    }
+  ],
+  "snippets": {
+    "go": "package api\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n)\n\nfunc GetUser(w http.ResponseWriter, r *http.Request) {\n\tid := r.PathValue(\"id\") // Go 1.22+ ServeMux patterns\n\tif id == \"\" {\n\t\thttp.Error(w, \"missing id\", http.StatusBadRequest)\n\t\treturn\n\t}\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t_ = json.NewEncoder(w).Encode(map[string]string{\n\t\t\"id\":   id,\n\t\t\"name\": \"Ada\",\n\t})\n}\n\n// mux.HandleFunc(\"GET /users/{id}\", GetUser)",
+    "python": "from http.server import BaseHTTPRequestHandler\nimport json\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def do_GET(self) -> None:\n        # 简化：真实路由请用框架；此处只认读「读路径 → 写状态 → 写 body」\n        if not self.path.startswith(\"/users/\"):\n            self.send_error(404)\n            return\n        user_id = self.path.rsplit(\"/\", 1)[-1]\n        body = json.dumps({\"id\": user_id, \"name\": \"Ada\"}).encode()\n        self.send_response(200)\n        self.send_header(\"Content-Type\", \"application/json\")\n        self.end_headers()\n        self.wfile.write(body)",
+    "java": "import com.sun.net.httpserver.HttpExchange;\nimport com.sun.net.httpserver.HttpHandler;\nimport java.io.IOException;\nimport java.io.OutputStream;\nimport java.nio.charset.StandardCharsets;\n\npublic final class UserHandler implements HttpHandler {\n  @Override\n  public void handle(HttpExchange ex) throws IOException {\n    if (!\"GET\".equals(ex.getRequestMethod())) {\n      ex.sendResponseHeaders(405, -1);\n      return;\n    }\n    String path = ex.getRequestURI().getPath();\n    String id = path.substring(path.lastIndexOf('/') + 1);\n    byte[] body = (\"{\\\"id\\\":\\\"\" + id + \"\\\",\\\"name\\\":\\\"Ada\\\"}\")\n        .getBytes(StandardCharsets.UTF_8);\n    ex.getResponseHeaders().add(\"Content-Type\", \"application/json\");\n    ex.sendResponseHeaders(200, body.length);\n    try (OutputStream os = ex.getResponseBody()) {\n      os.write(body);\n    }\n  }\n}",
+    "typescript": "/** 结构示意：不是某种官方运行时的完整 API */\ntype Req = { method: string; path: string };\ntype Res = { status: number; body: string };\n\nexport function getUser(req: Req): Res {\n  if (req.method !== \"GET\") {\n    return { status: 405, body: \"method not allowed\" };\n  }\n  const id = req.path.split(\"/\").pop() ?? \"\";\n  if (!id) {\n    return { status: 400, body: \"missing id\" };\n  }\n  return {\n    status: 200,\n    body: JSON.stringify({ id, name: \"Ada\" }),\n  };\n}"
+  },
+  "annotations": {
+    "go": [
+      { "line": 8, "note": "Handler 签名：ResponseWriter + Request" },
+      { "line": 10, "note": "参数校验失败 → 4xx" },
+      { "line": 14, "note": "成功 → JSON 响应" }
+    ]
+  },
+  "quizzes": [
+    {
+      "type": "single_choice",
+      "id": "q1",
+      "prompt": "Go GetUser 在 id 为空时做了什么？",
+      "options": [
+        { "id": "a", "text": "忽略并返回 200 空对象" },
+        { "id": "b", "text": "http.Error 写入 400 并 return" },
+        { "id": "c", "text": "os.Exit(1)" },
+        { "id": "d", "text": "抛出未检查异常" }
+      ],
+      "answer_id": "b",
+      "explanation": "错误路径显式写 HTTP 状态并返回。",
+      "claim_ids": ["c-go-handler"]
+    },
+    {
+      "type": "single_choice",
+      "id": "q2",
+      "prompt": "认读 HTTP handler 时最有用的三元组是？",
+      "options": [
+        { "id": "a", "text": "字体、字号、行高" },
+        { "id": "b", "text": "入口、入参、成功/错误响应" },
+        { "id": "c", "text": "Git 分支名" },
+        { "id": "d", "text": "IDE 主题" }
+      ],
+      "answer_id": "b",
+      "explanation": "与扫读顺序一致，便于跨框架迁移。",
+      "claim_ids": ["c-ts-shape", "c-go-handler"]
+    },
+    {
+      "type": "intent",
+      "id": "q3",
+      "prompt": "一句话描述 HTTP handler 的职责。",
+      "reference_answer": "接收 HTTP 请求，执行逻辑，返回状态码和响应体。",
+      "keywords": ["请求", "响应", "状态", "HTTP", "处理"],
+      "explanation": "抓住请求-响应边界即可。"
+    }
+  ],
+  "risk_notes": [
+    "注意：Python/Java 示例为认读用的最小模型，生产框架（Django/Spring 等）路由写法不同，但「入口-入参-状态码」扫读顺序通用。",
+    "TS 片段是结构示意，权威 HTTP 行为以具体运行时文档为准。"
+  ]
+}

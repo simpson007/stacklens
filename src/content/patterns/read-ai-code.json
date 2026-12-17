@@ -1,0 +1,127 @@
+{
+  "id": "read-ai-code",
+  "title": "⑩ 读 AI 甩过来的代码",
+  "summary": "融会课：不靠背语法，靠锚点——入口、数据流、错误、空值、副作用。官方是课本，AI 是助教。",
+  "order": 10,
+  "stage": "synthesis",
+  "level": "L4",
+  "tags": ["ai", "review", "bug-reading", "synthesis"],
+  "status": "verified",
+  "languages": ["typescript", "go", "python"],
+  "doc_versions": {
+    "typescript": "5.x",
+    "go": "1.22+",
+    "python": "3.12"
+  },
+  "prerequisites": [
+    "functions-basics",
+    "error-channels",
+    "async-fetch-error",
+    "types-null"
+  ],
+  "scan_order": [
+    "标入口：谁被调用、从哪进",
+    "标数据：从哪来到哪去",
+    "标风险：错误/空值/副作用/异步写回"
+  ],
+  "intent": "用稳定扫读习惯审查 AI 生成代码：先理解再提问，先锚点再细节。",
+  "authorities": [
+    {
+      "source": "official",
+      "title": "Effective Go — Errors",
+      "url": "https://go.dev/doc/effective_go#errors",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "错误应被检查；忽略 error 是常见缺陷来源。"
+    },
+    {
+      "source": "official",
+      "title": "TypeScript Handbook — Narrowing",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "通过控制流收窄类型后再使用，可减少空值与联合类型误用。"
+    },
+    {
+      "source": "official",
+      "title": "Python 3 — Errors and Exceptions",
+      "url": "https://docs.python.org/3/tutorial/errors.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "异常可被捕获；空 except 或忽略失败会隐藏问题。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-check-err",
+      "text": "Go 风格代码中未检查的 error 是高危信号。",
+      "authority_refs": [0]
+    },
+    {
+      "id": "c-narrow",
+      "text": "TS 中对联合/可空类型应先收窄再访问字段。",
+      "authority_refs": [1]
+    },
+    {
+      "id": "c-no-bare-except",
+      "text": "Python 中裸 except 或吞掉异常会让失败静默。",
+      "authority_refs": [2]
+    }
+  ],
+  "snippets": {
+    "typescript": "// 假装这是 AI 刚生成的一坨\nexport async function loadProfile(id: string) {\n  const res = await fetch(`/api/me/${id}`);\n  // 风险：没看 res.ok\n  const data = await res.json();\n  return data.name.toUpperCase(); // 风险：data 形状未知\n}",
+    "go": "func LoadName(client *http.Client, id string) string {\n\tres, _ := client.Get(\"https://api.example.com/\" + id) // 风险：忽略 err\n\tdefer res.Body.Close()\n\tvar body struct{ Name string `json:\"name\"` }\n\t_ = json.NewDecoder(res.Body).Decode(&body) // 风险：忽略 decode err\n\treturn body.Name\n}",
+    "python": "def load_name(user_id: str) -> str:\n    try:\n        # 假想请求\n        data = {\"name\": None}  # AI 有时这样糊弄\n        return data[\"name\"].upper()  # 风险：None\n    except Exception:\n        return \"\"  # 风险：全吞掉，调用方以为成功"
+  },
+  "annotations": {
+    "typescript": [
+      { "line": 4, "note": "缺 res.ok 检查" },
+      { "line": 6, "note": "假设 json 一定有 name" }
+    ],
+    "go": [
+      { "line": 2, "note": "err 被 _ 丢掉" }
+    ],
+    "python": [
+      { "line": 6, "note": "裸宽 except + 返回空串装成功" }
+    ]
+  },
+  "quizzes": [
+    {
+      "type": "single_choice",
+      "id": "q1",
+      "prompt": "AI 甩来一坨代码，你第一反应最好是？",
+      "options": [
+        { "id": "a", "text": "整段复制再问 AI，自己一个字不看" },
+        { "id": "b", "text": "先标入口、数据流、错误/空值，再决定问什么" },
+        { "id": "c", "text": "先改主题色" },
+        { "id": "d", "text": "直接上生产" }
+      ],
+      "answer_id": "b",
+      "explanation": "锚点在你，AI 是加速器。",
+      "claim_ids": ["c-check-err", "c-narrow"]
+    },
+    {
+      "type": "single_choice",
+      "id": "q2",
+      "prompt": "Go 示例里最刺眼的风险是？",
+      "options": [
+        { "id": "a", "text": "用了 fmt" },
+        { "id": "b", "text": "用 _ 忽略 error" },
+        { "id": "c", "text": "函数名太短" },
+        { "id": "d", "text": "import 顺序" }
+      ],
+      "answer_id": "b",
+      "explanation": "忽略 error 违背 Effective Go 的检查习惯。",
+      "claim_ids": ["c-check-err"]
+    },
+    {
+      "type": "intent",
+      "id": "q3",
+      "prompt": "本课要养成的习惯是什么？",
+      "reference_answer": "先自己标锚点再问 AI；以官方事实为准审查生成代码。",
+      "keywords": ["锚点", "错误", "空", "AI", "官方", "审查"],
+      "explanation": "融会前面所有课的扫读力。"
+    }
+  ],
+  "risk_notes": [
+    "生成代码常见：吞错误、假成功、缺类型收窄、异步竞态。",
+    "助教可能说错——绿标官方优先。"
+  ]
+}

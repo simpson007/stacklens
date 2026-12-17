@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "w1-q1",
+    "type": "single",
+    "prompt": "下面这段 Go 代码，你扫读时第一眼该看哪？",
+    "code": "func FetchUser(client *http.Client, id string) (User, error) {\n  res, err := client.Get(url + id)\n  if err != nil {\n    return User{}, err\n  }\n  // ...\n}",
+    "language": "go",
+    "options": [
+      {
+        "id": "a",
+        "text": "文件名有多长"
+      },
+      {
+        "id": "b",
+        "text": "函数名、参数、返回值（含 error）——这是入口和契约"
+      },
+      {
+        "id": "c",
+        "text": "作者用的空格还是 tab"
+      },
+      {
+        "id": "d",
+        "text": "import 里包的字母顺序"
+      }
+    ],
+    "answerId": "b",
+    "explain": "先认入口：叫什么、吃什么、吐什么（含错误）。细节后面再抠。",
+    "hint": "想想：别人会怎么调用它？",
+    "difficulty": 1,
+    "patternIds": [
+      "functions-basics",
+      "error-channels"
+    ]
+  },
+  {
+    "id": "w1-q2",
+    "type": "single",
+    "prompt": "React 组件里，父组件传进来、子组件一般别直接改的是？",
+    "code": "function Counter({ label }: { label: string }) {\n  const [count, setCount] = useState(0);\n  return <button>{label}: {count}</button>;\n}",
+    "language": "react",
+    "options": [
+      {
+        "id": "a",
+        "text": "props（这里的 label）"
+      },
+      {
+        "id": "b",
+        "text": "count 这个本地状态"
+      },
+      {
+        "id": "c",
+        "text": "button 标签名"
+      },
+      {
+        "id": "d",
+        "text": "文件扩展名"
+      }
+    ],
+    "answerId": "a",
+    "explain": "props 是外面塞进来的只读输入；自己变的数字用 state。",
+    "hint": "一个来自外面，一个是自己的小本本。",
+    "difficulty": 1,
+    "patternIds": [
+      "component-props-state"
+    ]
+  },
+  {
+    "id": "w1-q3",
+    "type": "single",
+    "prompt": "用大白话说：函数在程序里是干啥的？",
+    "options": [
+      {
+        "id": "a",
+        "text": "只是为了让文件行数变多"
+      },
+      {
+        "id": "b",
+        "text": "把一段可复用的逻辑起个名，规定进什么、出什么，方便别人调用"
+      },
+      {
+        "id": "c",
+        "text": "必须写在 main 里才算"
+      },
+      {
+        "id": "d",
+        "text": "只有面向对象语言才有"
+      }
+    ],
+    "answerId": "b",
+    "explain": "认读时抓住「名字 + 输入 + 输出」就够起步。",
+    "hint": "像厨房里的一道固定工序。",
+    "difficulty": 1,
+    "patternIds": [
+      "functions-basics"
+    ]
+  },
+  {
+    "id": "ci-q1",
+    "type": "single",
+    "difficulty": 2,
+    "prompt": "业务里最常见的结构之一是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "一堆数据 + 循环/映射"
+      },
+      {
+        "id": "b",
+        "text": "永远只有一个布尔值"
+      },
+      {
+        "id": "c",
+        "text": "只能用 goto"
+      },
+      {
+        "id": "d",
+        "text": "禁止 for"
+      }
+    ],
+    "answerId": "a",
+    "explain": "列表与遍历是高频认读模式。",
+    "hint": "map / for / range",
+    "patternIds": [
+      "collections-iterate"
+    ]
+  },
+  {
+    "id": "er-q1",
+    "type": "single",
+    "prompt": "Go 里失败通常怎么交给调用方？（大白话）",
+    "code": "u, err := FetchUser(client, \"42\")\nif err != nil {\n  // 在这儿处理\n}",
+    "language": "go",
+    "options": [
+      {
+        "id": "a",
+        "text": "扔一个 Exception，必须 catch"
+      },
+      {
+        "id": "b",
+        "text": "多返回一个 error 值，调用方自己看 err 是不是 nil"
+      },
+      {
+        "id": "c",
+        "text": "写到全局变量里"
+      },
+      {
+        "id": "d",
+        "text": "程序自动弹窗"
+      }
+    ],
+    "answerId": "b",
+    "explain": "Go 把错误当「返回值」传递。看到 if err != nil 就是在接失败。",
+    "hint": "看看返回值列表最后一个常是什么。",
+    "difficulty": 2,
+    "patternIds": [
+      "error-channels"
+    ]
+  },
+  {
+    "id": "er-q2",
+    "type": "single",
+    "prompt": "Python 这段，失败时发生了什么？",
+    "code": "try:\n    user = fetch_user(\"42\")\nexcept RuntimeError as e:\n    print(\"挂了\", e)",
+    "language": "python",
+    "options": [
+      {
+        "id": "a",
+        "text": "错误被静默忽略，什么都不打印"
+      },
+      {
+        "id": "b",
+        "text": "出错会抛异常，except 接住并处理"
+      },
+      {
+        "id": "c",
+        "text": "必须返回 error 字符串"
+      },
+      {
+        "id": "d",
+        "text": "只有网络错误才会进 try"
+      }
+    ],
+    "answerId": "b",
+    "explain": "Python 常见是「抛异常 + try/except」。空 except 才可怕——错误被吞掉。",
+    "hint": "try 包住可能翻车的代码。",
+    "difficulty": 2,
+    "patternIds": [
+      "error-channels"
+    ]
+  },
+  {
+    "id": "er-q3",
+    "type": "single",
+    "prompt": "修跨语言 Bug 时，优先盯哪件事？",
+    "options": [
+      {
+        "id": "a",
+        "text": "变量名好不好听"
+      },
+      {
+        "id": "b",
+        "text": "失败怎么表示、谁处理、有没有被吞掉"
+      },
+      {
+        "id": "c",
+        "text": "注释里有没有 emoji"
+      },
+      {
+        "id": "d",
+        "text": "是否用了最新语法糖"
+      }
+    ],
+    "answerId": "b",
+    "explain": "错误通道决定故障怎么冒出来。AI 生成代码最爱空 catch。",
+    "hint": "和「哪里会翻车」有关。",
+    "difficulty": 2,
+    "patternIds": [
+      "error-channels",
+      "read-ai-code"
+    ]
+  },
+  {
+    "id": "er-q4",
+    "type": "single",
+    "prompt": "TypeScript 用 Result 风格时，if (!r.ok) 主要在干嘛？",
+    "code": "const r = parseAge(\"x\");\nif (!r.ok) {\n  console.error(r.error);\n} else {\n  console.log(r.value);\n}",
+    "language": "typescript",
+    "options": [
+      {
+        "id": "a",
+        "text": "启动浏览器"
+      },
+      {
+        "id": "b",
+        "text": "先分清失败还是成功，再安全读对应字段"
+      },
+      {
+        "id": "c",
+        "text": "把 Go 的 error 自动翻译过来"
+      },
+      {
+        "id": "d",
+        "text": "关闭类型检查"
+      }
+    ],
+    "answerId": "b",
+    "explain": "先分支，再读 value / error，避免拿错字段。",
+    "hint": "像先看快递是「签收」还是「拒收」。",
+    "difficulty": 2,
+    "patternIds": [
+      "error-channels",
+      "types-null"
+    ]
+  },
+  {
+    "id": "mi-q1",
+    "type": "single",
+    "difficulty": 2,
+    "prompt": "打开陌生文件，认模块时优先看？",
+    "options": [
+      {
+        "id": "a",
+        "text": "顶部 import / 本文件 export 了什么"
+      },
+      {
+        "id": "b",
+        "text": "最后一行有几个空格"
+      },
+      {
+        "id": "c",
+        "text": "作者喜欢的主题色"
+      },
+      {
+        "id": "d",
+        "text": "是否使用 emoji 注释"
+      }
+    ],
+    "answerId": "a",
+    "explain": "依赖从哪来、对外提供什么，决定往下怎么读。",
+    "hint": "文件头 + 导出边界。",
+    "patternIds": [
+      "modules-imports"
+    ]
+  },
+  {
+    "id": "mi-q2",
+    "type": "single",
+    "difficulty": 2,
+    "prompt": "Go 想给别的包用的函数，名字通常？",
+    "options": [
+      {
+        "id": "a",
+        "text": "首字母大写"
+      },
+      {
+        "id": "b",
+        "text": "必须叫 main"
+      },
+      {
+        "id": "c",
+        "text": "必须全小写"
+      },
+      {
+        "id": "d",
+        "text": "必须写 export 关键字"
+      }
+    ],
+    "answerId": "a",
+    "explain": "大写开头 = 导出。",
+    "hint": "Add vs add",
+    "patternIds": [
+      "modules-imports",
+      "functions-basics"
+    ]
+  },
+  {
+    "id": "tn-q1",
+    "type": "single",
+    "difficulty": 2,
+    "prompt": "TypeScript 里函数可能返回「没有用户」，常见写法是？",
+    "code": "function findUser(id: string): User | null {\n  if (!id) return null;\n  return { id, name: \"Ada\" };\n}",
+    "language": "typescript",
+    "options": [
+      {
+        "id": "a",
+        "text": "只能抛错，不能返回 null"
+      },
+      {
+        "id": "b",
+        "text": "用 User | null，用之前先判空"
+      },
+      {
+        "id": "c",
+        "text": "必须写成 Go 的 nil"
+      },
+      {
+        "id": "d",
+        "text": "返回 undefined 且从不检查"
+      }
+    ],
+    "answerId": "b",
+    "explain": "联合类型 + 收窄/判空，是 TS 认读空值的基本功。",
+    "hint": "看返回类型里有没有 |",
+    "patternIds": [
+      "types-null"
+    ]
+  },
+  {
+    "id": "tn-q2",
+    "type": "single",
+    "difficulty": 2,
+    "prompt": "Go 里指针类型「没找到」常常是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "nil"
+      },
+      {
+        "id": "b",
+        "text": "None"
+      },
+      {
+        "id": "c",
+        "text": "Optional.empty 关键字"
+      },
+      {
+        "id": "d",
+        "text": "NaN"
+      }
+    ],
+    "answerId": "a",
+    "explain": "指针、切片等零值可以是 nil。",
+    "hint": "和 Python 的 None 对一下号。",
+    "patternIds": [
+      "types-null"
+    ]
+  },
+  {
+    "id": "ac-q1",
+    "type": "single",
+    "prompt": "请求返回不是 2xx，下面哪种更靠谱？",
+    "code": "const res = await fetch(url);\nif (!res.ok) throw new Error(`HTTP ${res.status}`);\nreturn res.json();",
+    "language": "typescript",
+    "options": [
+      {
+        "id": "a",
+        "text": "不管状态码，直接 json()，错了也当成功"
+      },
+      {
+        "id": "b",
+        "text": "检查 res.ok，失败就明确抛错/返回错误"
+      },
+      {
+        "id": "c",
+        "text": "只在 console 里 log 一下继续当成功"
+      },
+      {
+        "id": "d",
+        "text": "把错误写进 localStorage 就行"
+      }
+    ],
+    "answerId": "b",
+    "explain": "HTTP 层失败要显式处理，别装成功。",
+    "hint": "fetch 对 404 默认也不 throw，要自己看 ok。",
+    "difficulty": 3,
+    "patternIds": [
+      "async-fetch-error"
+    ]
+  },
+  {
+    "id": "ac-q2",
+    "type": "single",
+    "prompt": "React 里 cancelled 标志想防啥？",
+    "code": "useEffect(() => {\n  let cancelled = false;\n  fetch(url).then(data => {\n    if (!cancelled) setUser(data);\n  });\n  return () => { cancelled = true; };\n}, [id]);",
+    "language": "react",
+    "options": [
+      {
+        "id": "a",
+        "text": "CSS 失效"
+      },
+      {
+        "id": "b",
+        "text": "旧请求晚到，把结果写进已经过期/卸载的界面"
+      },
+      {
+        "id": "c",
+        "text": "TypeScript 报错"
+      },
+      {
+        "id": "d",
+        "text": "Go 的 defer 不执行"
+      }
+    ],
+    "answerId": "b",
+    "explain": "异步竞态：人已经走了，快递还往旧地址塞。",
+    "hint": "和「组件卸载 / id 变了」有关。",
+    "difficulty": 3,
+    "patternIds": [
+      "async-fetch-error",
+      "component-props-state"
+    ]
+  },
+  {
+    "id": "ac-q3",
+    "type": "single",
+    "prompt": "Vue 示例把错误放进 error ref，是为了？",
+    "options": [
+      {
+        "id": "a",
+        "text": "让错误变成响应式数据，界面能显示出来"
+      },
+      {
+        "id": "b",
+        "text": "欺骗 TypeScript"
+      },
+      {
+        "id": "c",
+        "text": "代替 HTTP 状态码"
+      },
+      {
+        "id": "d",
+        "text": "自动重试十次"
+      }
+    ],
+    "answerId": "a",
+    "explain": "状态进 ref，模板才能跟着变。用户看得到失败，比静默强。",
+    "hint": "和「界面能不能显示失败」有关。",
+    "difficulty": 3,
+    "patternIds": [
+      "async-fetch-error"
+    ]
+  },
+  {
+    "id": "ac-q4",
+    "type": "single",
+    "prompt": "AI 生成异步代码最常见的坑是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "变量名太短"
+      },
+      {
+        "id": "b",
+        "text": "吞掉错误、不检查 HTTP 状态、异步写回过期状态"
+      },
+      {
+        "id": "c",
+        "text": "注释写得太多"
+      },
+      {
+        "id": "d",
+        "text": "用了官方推荐写法"
+      }
+    ],
+    "answerId": "b",
+    "explain": "认读时先盯这三样，修 Bug 会快很多。",
+    "hint": "想想「看起来成功、其实翻车」。",
+    "difficulty": 3,
+    "patternIds": [
+      "async-fetch-error",
+      "read-ai-code"
+    ]
+  },
+  {
+    "id": "mw-q1",
+    "type": "single",
+    "difficulty": 3,
+    "prompt": "中间件认读时最该先找到的是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "业务 handler 在哪、外面包了谁、顺序怎样"
+      },
+      {
+        "id": "b",
+        "text": "Logo 像素密度"
+      },
+      {
+        "id": "c",
+        "text": "是否用了 tab"
+      },
+      {
+        "id": "d",
+        "text": "README 徽章数量"
+      }
+    ],
+    "answerId": "a",
+    "explain": "横切逻辑挂在链上，顺序决定鉴权是否生效。",
+    "hint": "谁包住了谁",
+    "patternIds": [
+      "middleware-pipeline",
+      "http-handler"
+    ]
+  },
+  {
+    "id": "mw-q2",
+    "type": "single",
+    "difficulty": 3,
+    "prompt": "withLog(next) 这种函数在干嘛？",
+    "code": "function withLog(next) {\n  return (req) => {\n    console.log(req.path);\n    return next(req);\n  };\n}",
+    "language": "typescript",
+    "options": [
+      {
+        "id": "a",
+        "text": "删掉 next，不再调用业务"
+      },
+      {
+        "id": "b",
+        "text": "包一层：先做自己的事，再调用 next"
+      },
+      {
+        "id": "c",
+        "text": "启动数据库"
+      },
+      {
+        "id": "d",
+        "text": "编译成机器码"
+      }
+    ],
+    "answerId": "b",
+    "explain": "包装/高阶函数 = 中间件的心智模型。",
+    "hint": "先 log 再 next",
+    "patternIds": [
+      "middleware-pipeline"
+    ]
+  },
+  {
+    "id": "ai-q1",
+    "type": "single",
+    "difficulty": 4,
+    "prompt": "审 AI 代码时，Go 里最刺眼的信号之一是？",
+    "code": "res, _ := client.Get(url)\n_ = json.NewDecoder(res.Body).Decode(&body)",
+    "language": "go",
+    "options": [
+      {
+        "id": "a",
+        "text": "用了 json 包"
+      },
+      {
+        "id": "b",
+        "text": "用 _ 丢掉 error"
+      },
+      {
+        "id": "c",
+        "text": "变量名太短"
+      },
+      {
+        "id": "d",
+        "text": "有 defer"
+      }
+    ],
+    "answerId": "b",
+    "explain": "忽略 error 是高危习惯，生成代码里特别常见。",
+    "hint": "下划线",
+    "patternIds": [
+      "read-ai-code",
+      "error-channels"
+    ]
+  },
+  {
+    "id": "ai-q2",
+    "type": "single",
+    "difficulty": 4,
+    "prompt": "Python 里哪段更危险？",
+    "options": [
+      {
+        "id": "a",
+        "text": "except Exception: return \"\"  # 全吞掉装成功"
+      },
+      {
+        "id": "b",
+        "text": "except ValueError as e: raise"
+      },
+      {
+        "id": "c",
+        "text": "明确打印错误再返回"
+      },
+      {
+        "id": "d",
+        "text": "if err is not None 这种伪 Python"
+      }
+    ],
+    "answerId": "a",
+    "explain": "宽 except + 假成功，调用方以为一切正常。",
+    "hint": "静默失败",
+    "patternIds": [
+      "read-ai-code"
+    ]
+  },
+  {
+    "id": "boss-q1",
+    "type": "single",
+    "prompt": "【Boss】下面三句话，哪句最能概括「异步拉数据」这组对照课的意图？",
+    "options": [
+      {
+        "id": "a",
+        "text": "把所有语言的关键字背下来"
+      },
+      {
+        "id": "b",
+        "text": "远程拿数据；成功用结果，失败要让人知道"
+      },
+      {
+        "id": "c",
+        "text": "只学会 Vue 就行"
+      },
+      {
+        "id": "d",
+        "text": "尽量不要处理错误，让程序自己好"
+      }
+    ],
+    "answerId": "b",
+    "explain": "跨语言只记意图：拿数据 + 显式失败。",
+    "hint": "和成功/失败两条路有关。",
+    "difficulty": 4,
+    "patternIds": [
+      "async-fetch-error",
+      "read-ai-code"
+    ]
+  },
+  {
+    "id": "boss-q2",
+    "type": "single",
+    "prompt": "【Boss】同一意图，Go 用 error 返回值，Python 用异常。认读时你该？",
+    "options": [
+      {
+        "id": "a",
+        "text": "强行说两种语言错误模型完全一样"
+      },
+      {
+        "id": "b",
+        "text": "先找「失败通道」在哪，再顺着调用链看谁处理"
+      },
+      {
+        "id": "c",
+        "text": "只看 import，不看逻辑"
+      },
+      {
+        "id": "d",
+        "text": "关掉类型检查就能懂"
+      }
+    ],
+    "answerId": "b",
+    "explain": "形态不同，扫读任务相同：失败从哪冒出来、谁接住。",
+    "hint": "换皮不换骨。",
+    "difficulty": 4,
+    "patternIds": [
+      "error-channels",
+      "read-ai-code"
+    ]
+  },
+  {
+    "id": "boss-q3",
+    "type": "single",
+    "prompt": "【Boss】HTTP handler 扫读三件套是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "字体、主题、壁纸"
+      },
+      {
+        "id": "b",
+        "text": "入口在哪、入参怎么读、成功/失败分别回什么状态码"
+      },
+      {
+        "id": "c",
+        "text": "Git 分支名、PR 标题、emoji"
+      },
+      {
+        "id": "d",
+        "text": "只有 Spring 才有 handler"
+      }
+    ],
+    "answerId": "b",
+    "explain": "框架再换，这三步都能用。",
+    "hint": "请求进，响应出。",
+    "difficulty": 4,
+    "patternIds": [
+      "http-handler"
+    ]
+  },
+  {
+    "id": "boss-q4",
+    "type": "single",
+    "prompt": "【Boss】课上的「官方依据」和 AI 助教，谁说了算？",
+    "options": [
+      {
+        "id": "a",
+        "text": "AI 说了算，官方链接装饰用"
+      },
+      {
+        "id": "b",
+        "text": "官方文档说了算；AI 只帮你读眼前这段，可能说错"
+      },
+      {
+        "id": "c",
+        "text": "谁先回答谁说了算"
+      },
+      {
+        "id": "d",
+        "text": "都不可信，所以不用学"
+      }
+    ],
+    "answerId": "b",
+    "explain": "StackLens 铁律：官方为课本，AI 是助教。",
+    "hint": "绿标官方 vs 紫标 AI。",
+    "difficulty": 4,
+    "patternIds": [
+      "read-ai-code"
+    ]
+  },
+  {
+    "id": "boss-q5",
+    "type": "single",
+    "prompt": "【Boss】拿到 AI 甩过来的一坨陌生代码，你的第一反应最好是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "立刻整段复制再问一次 AI，自己一个字不看"
+      },
+      {
+        "id": "b",
+        "text": "先标入口、数据流、错误通道这 3 个锚点，再决定问 AI 什么"
+      },
+      {
+        "id": "c",
+        "text": "先重写整个项目"
+      },
+      {
+        "id": "d",
+        "text": "先改主题色"
+      }
+    ],
+    "answerId": "b",
+    "explain": "认读能力 = 你自己有锚点。AI 是加速器，不是替代大脑。",
+    "hint": "本产品教的就是这个习惯。",
+    "difficulty": 4,
+    "patternIds": [
+      "read-ai-code"
+    ]
+  },
+  {
+    "id": "fn-q2",
+    "type": "single",
+    "difficulty": 1,
+    "patternIds": [
+      "functions-basics"
+    ],
+    "prompt": "TypeScript 函数扫读时，最该先认清的是？",
+    "code": "function greet(name: string): string {\n  return `hi ${name}`;\n}",
+    "language": "typescript",
+    "options": [
+      {
+        "id": "a",
+        "text": "参数与返回类型（契约）"
+      },
+      {
+        "id": "b",
+        "text": "文件是否用 tab"
+      },
+      {
+        "id": "c",
+        "text": "能否删掉 return"
+      },
+      {
+        "id": "d",
+        "text": "必须写成 class 方法"
+      }
+    ],
+    "answerId": "a",
+    "explain": "名字 + 进什么 + 出什么，是函数课的核心。",
+    "hint": "别人怎么调用它？"
+  },
+  {
+    "id": "cp-q2",
+    "type": "single",
+    "difficulty": 1,
+    "patternIds": [
+      "component-props-state"
+    ],
+    "prompt": "Vue 里 ref 常见用途是？",
+    "code": "const count = ref(0)\nfunction inc() { count.value++ }",
+    "language": "vue",
+    "options": [
+      {
+        "id": "a",
+        "text": "保存会随交互变化的本地状态"
+      },
+      {
+        "id": "b",
+        "text": "替代 import"
+      },
+      {
+        "id": "c",
+        "text": "声明 HTTP 状态码"
+      },
+      {
+        "id": "d",
+        "text": "关闭 TypeScript"
+      }
+    ],
+    "answerId": "a",
+    "explain": "组件状态：会变的数据。",
+    "hint": "和 React useState 对照想。"
+  },
+  {
+    "id": "hh-q1",
+    "type": "single",
+    "difficulty": 3,
+    "patternIds": [
+      "http-handler"
+    ],
+    "prompt": "HTTP 处理函数认读时，优先看？",
+    "code": "func GetUser(w http.ResponseWriter, r *http.Request) {\n  // ...\n}",
+    "language": "go",
+    "options": [
+      {
+        "id": "a",
+        "text": "请求从哪进、响应怎么写、失败怎么回"
+      },
+      {
+        "id": "b",
+        "text": "函数名是否全小写"
+      },
+      {
+        "id": "c",
+        "text": "有没有用 emoji"
+      },
+      {
+        "id": "d",
+        "text": "是否必须 async"
+      }
+    ],
+    "answerId": "a",
+    "explain": "Handler 三件套：入、出、错。",
+    "hint": "boss-q3 同思路。"
+  },
+  {
+    "id": "hh-q2",
+    "type": "single",
+    "difficulty": 3,
+    "patternIds": [
+      "http-handler"
+    ],
+    "prompt": "读到 w.Write / res.json 一类调用，多半在？",
+    "options": [
+      {
+        "id": "a",
+        "text": "往客户端写响应"
+      },
+      {
+        "id": "b",
+        "text": "读环境变量"
+      },
+      {
+        "id": "c",
+        "text": "启动 goroutine"
+      },
+      {
+        "id": "d",
+        "text": "定义类型别名"
+      }
+    ],
+    "answerId": "a",
+    "explain": "响应写出路径。",
+    "hint": "HTTP 出站。"
+  },
+  {
+    "id": "cc-q1",
+    "type": "single",
+    "difficulty": 3,
+    "patternIds": [
+      "concurrency-basics"
+    ],
+    "prompt": "看到 go work() 时，认读重点是？",
+    "code": "go work(1)\ngo work(2)",
+    "language": "go",
+    "options": [
+      {
+        "id": "a",
+        "text": "work 可能和后面代码同时推进"
+      },
+      {
+        "id": "b",
+        "text": "这行同步阻塞到 work 结束"
+      },
+      {
+        "id": "c",
+        "text": "Go 没有并发"
+      },
+      {
+        "id": "d",
+        "text": "等于 Python 的 None"
+      }
+    ],
+    "answerId": "a",
+    "explain": "go 启动 goroutine 并发执行。",
+    "hint": "关键字 go。"
+  },
+  {
+    "id": "cc-q2",
+    "type": "single",
+    "difficulty": 3,
+    "patternIds": [
+      "concurrency-basics",
+      "async-fetch-error"
+    ],
+    "prompt": "Promise.all([p1,p2]) 的意图是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "并行推进多个异步并等待都结束"
+      },
+      {
+        "id": "b",
+        "text": "只跑 p1"
+      },
+      {
+        "id": "c",
+        "text": "取消所有请求"
+      },
+      {
+        "id": "d",
+        "text": "编译成 Go"
+      }
+    ],
+    "answerId": "a",
+    "explain": "组合多个 Promise 一并等待。",
+    "hint": "all = 全部。"
+  },
+  {
+    "id": "cc-q3",
+    "type": "single",
+    "difficulty": 3,
+    "patternIds": [
+      "concurrency-basics"
+    ],
+    "prompt": "并发认读时，除了「谁同时跑」，还应盯？",
+    "options": [
+      {
+        "id": "a",
+        "text": "结果怎么汇合、有没有共享状态风险"
+      },
+      {
+        "id": "b",
+        "text": "变量名是否押韵"
+      },
+      {
+        "id": "c",
+        "text": "注释是否英文"
+      },
+      {
+        "id": "d",
+        "text": "缩进是否 2 空格"
+      }
+    ],
+    "answerId": "a",
+    "explain": "同时推进 + 汇合 + 共享状态。",
+    "hint": "地图三问。"
+  },
+  {
+    "id": "fi-q1",
+    "type": "single",
+    "difficulty": 3,
+    "patternIds": [
+      "forms-input",
+      "component-props-state"
+    ],
+    "prompt": "React 受控输入最关键的一对是？",
+    "code": "<input value={name} onChange={(e) => setName(e.target.value)} />",
+    "language": "react",
+    "options": [
+      {
+        "id": "a",
+        "text": "value + onChange 接到 state"
+      },
+      {
+        "id": "b",
+        "text": "只有 className"
+      },
+      {
+        "id": "c",
+        "text": "只有 placeholder"
+      },
+      {
+        "id": "d",
+        "text": "必须用 v-model 关键字"
+      }
+    ],
+    "answerId": "a",
+    "explain": "值在 React state，事件写回。",
+    "hint": "受控组件。"
+  },
+  {
+    "id": "fi-q2",
+    "type": "single",
+    "difficulty": 3,
+    "patternIds": [
+      "forms-input"
+    ],
+    "prompt": "Vue 简化表单绑定的常见指令是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "v-model"
+      },
+      {
+        "id": "b",
+        "text": "go func"
+      },
+      {
+        "id": "c",
+        "text": "Optional"
+      },
+      {
+        "id": "d",
+        "text": "defer"
+      }
+    ],
+    "answerId": "a",
+    "explain": "官方表单绑定：v-model。",
+    "hint": "双向绑定。"
+  },
+  {
+    "id": "fi-q3",
+    "type": "single",
+    "difficulty": 2,
+    "patternIds": [
+      "forms-input"
+    ],
+    "prompt": "表单 onSubmit 里常写 e.preventDefault() 是为了？",
+    "options": [
+      {
+        "id": "a",
+        "text": "阻止浏览器默认整页刷新提交"
+      },
+      {
+        "id": "b",
+        "text": "加密密码"
+      },
+      {
+        "id": "c",
+        "text": "启动 goroutine"
+      },
+      {
+        "id": "d",
+        "text": "关闭 TypeScript"
+      }
+    ],
+    "answerId": "a",
+    "explain": "SPA 里用 JS 处理提交，不要整页跳走。",
+    "hint": "默认行为。"
+  },
+  {
+    "id": "ce-q1",
+    "type": "single",
+    "difficulty": 3,
+    "patternIds": [
+      "config-env",
+      "read-ai-code"
+    ],
+    "prompt": "密钥写在源码常量里，主要问题是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "容易进 Git，泄露且难按环境切换"
+      },
+      {
+        "id": "b",
+        "text": "编译会更快"
+      },
+      {
+        "id": "c",
+        "text": "TypeScript 不允许字符串"
+      },
+      {
+        "id": "d",
+        "text": "Go 会自动加密"
+      }
+    ],
+    "answerId": "a",
+    "explain": "配置外置：安全 + 部署。",
+    "hint": "别写死密钥。"
+  },
+  {
+    "id": "ce-q2",
+    "type": "single",
+    "difficulty": 2,
+    "patternIds": [
+      "config-env"
+    ],
+    "prompt": "Go 读环境变量常用？",
+    "code": "token := os.Getenv(\"API_TOKEN\")",
+    "language": "go",
+    "options": [
+      {
+        "id": "a",
+        "text": "os.Getenv"
+      },
+      {
+        "id": "b",
+        "text": "v-model"
+      },
+      {
+        "id": "c",
+        "text": "useState"
+      },
+      {
+        "id": "d",
+        "text": "Optional.of"
+      }
+    ],
+    "answerId": "a",
+    "explain": "标准库 os.Getenv。",
+    "hint": "os 包。"
+  },
+  {
+    "id": "ce-q3",
+    "type": "single",
+    "difficulty": 3,
+    "patternIds": [
+      "config-env"
+    ],
+    "prompt": "Python 访问环境变量常用？",
+    "options": [
+      {
+        "id": "a",
+        "text": "os.environ / os.environ.get"
+      },
+      {
+        "id": "b",
+        "text": "useEffect"
+      },
+      {
+        "id": "c",
+        "text": "v-for"
+      },
+      {
+        "id": "d",
+        "text": "Promise.all"
+      }
+    ],
+    "answerId": "a",
+    "explain": "docs.python.org 的 os.environ。",
+    "hint": "os 模块。"
+  },
+  {
+    "id": "tr-q1",
+    "type": "single",
+    "difficulty": 3,
+    "patternIds": [
+      "tests-reading"
+    ],
+    "prompt": "读测试时最有用的顺序是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "先看断言和用例名，再看准备数据"
+      },
+      {
+        "id": "b",
+        "text": "只看 import 字母序"
+      },
+      {
+        "id": "c",
+        "text": "先删所有测试"
+      },
+      {
+        "id": "d",
+        "text": "只看运行时间"
+      }
+    ],
+    "answerId": "a",
+    "explain": "名字和断言说明期望行为。",
+    "hint": "AAA：Arrange Act Assert。"
+  },
+  {
+    "id": "tr-q2",
+    "type": "single",
+    "difficulty": 2,
+    "patternIds": [
+      "tests-reading",
+      "functions-basics"
+    ],
+    "prompt": "Go 测试函数常见签名特征是？",
+    "code": "func TestAdd(t *testing.T) { ... }",
+    "language": "go",
+    "options": [
+      {
+        "id": "a",
+        "text": "TestXxx(t *testing.T)"
+      },
+      {
+        "id": "b",
+        "text": "main(String[] args)"
+      },
+      {
+        "id": "c",
+        "text": "useEffect(() => {})"
+      },
+      {
+        "id": "d",
+        "text": "async def test 必须"
+      }
+    ],
+    "answerId": "a",
+    "explain": "标准 testing 包约定。",
+    "hint": "Test 前缀。"
+  },
+  {
+    "id": "tr-q3",
+    "type": "single",
+    "difficulty": 3,
+    "patternIds": [
+      "tests-reading"
+    ],
+    "prompt": "测试代码对认读的价值主要是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "用例子说明期望行为，像可执行文档"
+      },
+      {
+        "id": "b",
+        "text": "让编译变慢而已"
+      },
+      {
+        "id": "c",
+        "text": "替代所有日志"
+      },
+      {
+        "id": "d",
+        "text": "只有 QA 需要看"
+      }
+    ],
+    "answerId": "a",
+    "explain": "行为说明书。",
+    "hint": "期望 + 例子。"
+  },
+  {
+    "id": "lg-q1",
+    "type": "single",
+    "difficulty": 3,
+    "patternIds": [
+      "logging-observability",
+      "read-ai-code"
+    ],
+    "prompt": "读日志相关代码时优先看？",
+    "options": [
+      {
+        "id": "a",
+        "text": "失败分支有没有留痕、有没有打出密钥"
+      },
+      {
+        "id": "b",
+        "text": "日志库 logo 好不好看"
+      },
+      {
+        "id": "c",
+        "text": "是否必须用 emoji"
+      },
+      {
+        "id": "d",
+        "text": "能否替代所有测试"
+      }
+    ],
+    "answerId": "a",
+    "explain": "可观测与安全。",
+    "hint": "失败路径 + 敏感信息。"
+  },
+  {
+    "id": "lg-q2",
+    "type": "single",
+    "difficulty": 2,
+    "patternIds": [
+      "logging-observability"
+    ],
+    "prompt": "Python log.warning 通常表示？",
+    "options": [
+      {
+        "id": "a",
+        "text": "比 info 更值得注意的问题信号"
+      },
+      {
+        "id": "b",
+        "text": "编译错误"
+      },
+      {
+        "id": "c",
+        "text": "一定崩溃"
+      },
+      {
+        "id": "d",
+        "text": "删除数据库"
+      }
+    ],
+    "answerId": "a",
+    "explain": "日志级别表达严重程度。",
+    "hint": "级别。"
+  },
+  {
+    "id": "lg-q3",
+    "type": "single",
+    "difficulty": 3,
+    "patternIds": [
+      "logging-observability",
+      "error-channels"
+    ],
+    "prompt": "错误分支打日志的意图是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "出事后能靠痕迹排障"
+      },
+      {
+        "id": "b",
+        "text": "让程序变慢当作功能"
+      },
+      {
+        "id": "c",
+        "text": "代替 return error"
+      },
+      {
+        "id": "d",
+        "text": "自动修复 Bug"
+      }
+    ],
+    "answerId": "a",
+    "explain": "可观测：失败要留痕。",
+    "hint": "排障。"
+  },
+  {
+    "id": "ci-q2",
+    "type": "single",
+    "difficulty": 2,
+    "patternIds": [
+      "collections-iterate"
+    ],
+    "prompt": "看到 for...of / for range / for item in list，多半在？",
+    "options": [
+      {
+        "id": "a",
+        "text": "遍历集合里的每一项"
+      },
+      {
+        "id": "b",
+        "text": "定义 HTTP 路由"
+      },
+      {
+        "id": "c",
+        "text": "读取环境变量"
+      },
+      {
+        "id": "d",
+        "text": "声明组件 props"
+      }
+    ],
+    "answerId": "a",
+    "explain": "集合 + 循环是业务高频结构。",
+    "hint": "列表走一遍。"
+  }
+]

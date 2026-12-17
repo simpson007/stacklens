@@ -1,0 +1,114 @@
+{
+  "id": "concurrency-basics",
+  "title": "⑪ 并发：别堵在一条道上",
+  "summary": "上阵：goroutine / Promise 并行直觉。认读时找「谁和谁同时跑、结果怎么汇合」。不求写对，先求看懂。",
+  "order": 11,
+  "stage": "application",
+  "level": "L3",
+  "tags": ["concurrency", "async", "go", "typescript"],
+  "status": "verified",
+  "languages": ["go", "typescript", "python"],
+  "doc_versions": {
+    "go": "1.22+",
+    "typescript": "5.x",
+    "python": "3.12"
+  },
+  "prerequisites": ["functions-basics", "async-fetch-error"],
+  "scan_order": [
+    "哪里启动了并发/并行（go、Promise、create_task）",
+    "结果如何等待、汇合",
+    "有没有共享状态、取消、超时"
+  ],
+  "intent": "让多件可重叠的事同时推进，并在需要时汇合结果或同步。",
+  "authorities": [
+    {
+      "source": "official",
+      "title": "A Tour of Go — Goroutines",
+      "url": "https://go.dev/tour/concurrency/1",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "go f(x) 在新的 goroutine 中执行函数调用。"
+    },
+    {
+      "source": "official",
+      "title": "MDN / ECMA via TS everyday async — Promise (TypeScript async context)",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "异步值在 JS/TS 中以 Promise 表示；可用 Promise.all 等组合多个异步操作。"
+    },
+    {
+      "source": "official",
+      "title": "Python 3 — asyncio — Coroutines and Tasks",
+      "url": "https://docs.python.org/3/library/asyncio-task.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "asyncio 提供协程与 Task，可并发调度 I/O 密集型工作。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-go-go",
+      "text": "Go 用 go 关键字启动 goroutine，与当前调用并发执行。",
+      "authority_refs": [0]
+    },
+    {
+      "id": "c-ts-promise-all",
+      "text": "JS/TS 可用多个 Promise 并行发起，并用组合工具等待全部或竞态。",
+      "authority_refs": [1]
+    },
+    {
+      "id": "c-py-asyncio",
+      "text": "Python asyncio 用协程/Task 表达可并发的异步任务。",
+      "authority_refs": [2]
+    }
+  ],
+  "snippets": {
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc work(id int) {\n\ttime.Sleep(10 * time.Millisecond)\n\tfmt.Println(\"done\", id)\n}\n\nfunc main() {\n\tgo work(1) // 并发出去\n\tgo work(2)\n\ttime.Sleep(50 * time.Millisecond) // 教学用：等一下（生产用 WaitGroup/channel）\n}",
+    "typescript": "async function fetchTwo() {\n  const [a, b] = await Promise.all([\n    fetch(\"/api/a\").then((r) => r.text()),\n    fetch(\"/api/b\").then((r) => r.text()),\n  ]);\n  return { a, b };\n}",
+    "python": "import asyncio\n\nasync def work(n: int) -> int:\n    await asyncio.sleep(0.01)\n    return n\n\nasync def main() -> None:\n    # 两个任务重叠推进\n    x, y = await asyncio.gather(work(1), work(2))\n    print(x, y)\n\n# asyncio.run(main())"
+  },
+  "annotations": {
+    "go": [{ "line": 14, "note": "go：丢到别的 goroutine" }],
+    "typescript": [{ "line": 2, "note": "Promise.all：一起等" }]
+  },
+  "quizzes": [
+    {
+      "type": "single_choice",
+      "id": "q1",
+      "prompt": "看到 go work() 时，认读重点是？",
+      "options": [
+        { "id": "a", "text": "这行一定同步阻塞到 work 结束" },
+        { "id": "b", "text": "work 可能和后面的代码同时推进" },
+        { "id": "c", "text": "Go 没有并发" },
+        { "id": "d", "text": "等于 Python 的 None" }
+      ],
+      "answer_id": "b",
+      "explanation": "goroutine 并发执行。",
+      "claim_ids": ["c-go-go"]
+    },
+    {
+      "type": "single_choice",
+      "id": "q2",
+      "prompt": "Promise.all([p1,p2]) 的意图是？",
+      "options": [
+        { "id": "a", "text": "只跑 p1" },
+        { "id": "b", "text": "并行推进多个异步，并等待都结束" },
+        { "id": "c", "text": "取消所有请求" },
+        { "id": "d", "text": "编译成 Go" }
+      ],
+      "answer_id": "b",
+      "explanation": "组合多个 Promise。",
+      "claim_ids": ["c-ts-promise-all"]
+    },
+    {
+      "type": "intent",
+      "id": "q3",
+      "prompt": "并发认读一句话？",
+      "reference_answer": "谁同时跑、结果怎么汇合、有没有共享状态风险。",
+      "keywords": ["同时", "汇合", "等待", "并发", "并行"],
+      "explanation": "先地图后细节。"
+    }
+  ],
+  "risk_notes": [
+    "教学示例用 Sleep 等待不适合生产。",
+    "共享可变状态 + 并发 = 竞态，AI 代码常忽略。"
+  ]
+}

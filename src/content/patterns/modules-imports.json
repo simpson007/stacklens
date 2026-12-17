@@ -1,0 +1,133 @@
+{
+  "id": "modules-imports",
+  "title": "⑦ 模块：从哪引进来",
+  "summary": "搭桥：import / package / 导出。大文件扫读前先搞清「代码从哪来、暴露了啥」。",
+  "order": 7,
+  "stage": "bridge",
+  "level": "L2",
+  "tags": ["modules", "import", "package", "cross-stack"],
+  "status": "verified",
+  "languages": ["typescript", "go", "python", "java"],
+  "doc_versions": {
+    "typescript": "5.x",
+    "go": "1.22+",
+    "python": "3.12",
+    "java": "21"
+  },
+  "prerequisites": ["functions-basics"],
+  "scan_order": [
+    "文件顶部：引入了哪些外部能力",
+    "本文件导出/公开了什么（export、大写、public）",
+    "调用点用的名字对应哪个模块"
+  ],
+  "intent": "把代码拆成可复用单元：从别处引入，或把自己的能力暴露出去。",
+  "authorities": [
+    {
+      "source": "official",
+      "title": "TypeScript Handbook — Modules",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "ES 模块用 import/export 在文件间共享代码。"
+    },
+    {
+      "source": "official",
+      "title": "How to Write Go Code — Packages",
+      "url": "https://go.dev/doc/code",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "Go 代码组织在包中；导出名以大写字母开头。"
+    },
+    {
+      "source": "official",
+      "title": "Python 3 Tutorial — Modules",
+      "url": "https://docs.python.org/3/tutorial/modules.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "模块是包含 Python 定义与语句的文件；用 import 载入。"
+    },
+    {
+      "source": "official",
+      "title": "The Java Tutorials — Creating and Using Packages",
+      "url": "https://docs.oracle.com/javase/tutorial/java/package/packages.html",
+      "retrieved_at": "2026-07-17",
+      "quote_or_claim": "包用于组织相关类与接口，并控制访问。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-ts-mod",
+      "text": "TypeScript/JavaScript 常用 import/export 在模块间共享符号。",
+      "authority_refs": [0]
+    },
+    {
+      "id": "c-go-export",
+      "text": "Go 中标识符首字母大写表示可被其它包引用（导出）。",
+      "authority_refs": [1]
+    },
+    {
+      "id": "c-py-import",
+      "text": "Python 用 import / from ... import 载入模块中的名字。",
+      "authority_refs": [2]
+    },
+    {
+      "id": "c-java-pkg",
+      "text": "Java 用 package 声明归属，用 import 引用其它包中的类型。",
+      "authority_refs": [3]
+    }
+  ],
+  "snippets": {
+    "typescript": "// math.ts\nexport function add(a: number, b: number): number {\n  return a + b;\n}\n\n// app.ts\nimport { add } from \"./math\";\nconsole.log(add(1, 2));",
+    "go": "package mathx\n\n// Add 大写：其它包可调用\nfunc Add(a, b int) int {\n\treturn a + b\n}\n\n// 其它包：\n// import \"example.com/app/mathx\"\n// mathx.Add(1, 2)",
+    "python": "# mathx.py\ndef add(a: int, b: int) -> int:\n    return a + b\n\n# app.py\nfrom mathx import add\nprint(add(1, 2))",
+    "java": "package com.example.mathx;\n\npublic final class Mathx {\n  public static int add(int a, int b) {\n    return a + b;\n  }\n}\n\n// 其它类：\n// import com.example.mathx.Mathx;\n// Mathx.add(1, 2);"
+  },
+  "annotations": {
+    "typescript": [
+      { "line": 2, "note": "export：暴露给别的文件" },
+      { "line": 7, "note": "import：从相对路径引入" }
+    ],
+    "go": [
+      { "line": 4, "note": "Add 大写 = 导出" }
+    ]
+  },
+  "quizzes": [
+    {
+      "type": "single_choice",
+      "id": "q1",
+      "prompt": "打开一个陌生大文件，扫读模块时优先看？",
+      "options": [
+        { "id": "a", "text": "文件末尾的空白行数" },
+        { "id": "b", "text": "顶部 import 和本文件导出了什么" },
+        { "id": "c", "text": "只看注释里的 emoji" },
+        { "id": "d", "text": "Git blame 作者头像" }
+      ],
+      "answer_id": "b",
+      "explanation": "依赖从哪来、对外提供什么，决定你怎么往下读。",
+      "claim_ids": ["c-ts-mod"]
+    },
+    {
+      "type": "single_choice",
+      "id": "q2",
+      "prompt": "Go 里其它包想调用的函数，名字通常？",
+      "options": [
+        { "id": "a", "text": "必须全小写" },
+        { "id": "b", "text": "首字母大写（导出）" },
+        { "id": "c", "text": "必须带 export 关键字" },
+        { "id": "d", "text": "必须写在 main 包" }
+      ],
+      "answer_id": "b",
+      "explanation": "可见性由首字母大小写控制。",
+      "claim_ids": ["c-go-export"]
+    },
+    {
+      "type": "intent",
+      "id": "q3",
+      "prompt": "模块机制一句话？",
+      "reference_answer": "把代码拆开，从别处引入，或把自己的能力导出给别人用。",
+      "keywords": ["引入", "导出", "模块", "包", "import", "拆"],
+      "explanation": "组织代码的边界。"
+    }
+  ],
+  "risk_notes": [
+    "循环依赖、错误相对路径是 AI 生成项目常见翻车点。",
+    "认清「默认导出 vs 命名导出」再改 import。"
+  ]
+}
