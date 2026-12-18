@@ -1,6 +1,6 @@
 # StackLens
 
-**简体中文** | [English](./README.en.md)
+**简体中文** | [English](./README.en.md) | [在线演示](https://stacklens.justvibe.cloud/)
 
 > A multi-stack code-reading trainer for the AI era built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Zod citation validation, Shiki syntax highlighting, and a BYOK AI tutor locked to official documentation claims.
 

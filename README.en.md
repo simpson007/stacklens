@@ -1,6 +1,6 @@
 # StackLens
 
-[简体中文](./README.md) | **English**
+[简体中文](./README.md) | **English** | [Live Demo](https://stacklens.justvibe.cloud/)
 
 A multi-stack **code-reading trainer** built for the AI era: before aiming for deep mastery in every language, build fast cross-language reading comprehension grounded in official documentation.
 
