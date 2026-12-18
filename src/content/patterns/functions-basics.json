@@ -1,13 +1,23 @@
 {
   "id": "functions-basics",
-  "title": "① 函数长什么样",
-  "summary": "最简单：名字、参数、返回值。先练「第一眼看哪」，别急着啃异步。",
+  "title": "① 函数签名与调用入口",
+  "summary": "对照多语言函数声明：快速定位函数名、入参类型、返回值与调用入口。",
   "order": 1,
   "stage": "foundation",
   "level": "L1",
-  "tags": ["functions", "basics", "cross-stack", "入门"],
+  "tags": [
+    "functions",
+    "basics",
+    "cross-stack",
+    "入门"
+  ],
   "status": "verified",
-  "languages": ["typescript", "go", "python", "java"],
+  "languages": [
+    "typescript",
+    "go",
+    "python",
+    "java"
+  ],
   "doc_versions": {
     "typescript": "5.x",
     "go": "1.22+",
@@ -20,7 +30,7 @@
     "看参数：外面塞进来什么",
     "看返回值：吐出来什么（先不纠结错误细节）"
   ],
-  "intent": "把一段逻辑起个名，说清楚进什么、出什么，方便别人调用。",
+  "intent": "读懂函数边界：明确接收什么输入、返回什么输出，以及是否产生外部副作用。",
   "authorities": [
     {
       "source": "official",
@@ -55,22 +65,30 @@
     {
       "id": "c-ts-sig",
       "text": "TypeScript 可为参数和返回值标注类型，并在编译期检查调用。",
-      "authority_refs": [0]
+      "authority_refs": [
+        0
+      ]
     },
     {
       "id": "c-go-multi",
       "text": "Go 函数支持多返回值，类型写在标识符后面。",
-      "authority_refs": [1]
+      "authority_refs": [
+        1
+      ]
     },
     {
       "id": "c-py-def",
       "text": "Python 使用 def 定义函数，函数体缩进构成代码块。",
-      "authority_refs": [2]
+      "authority_refs": [
+        2
+      ]
     },
     {
       "id": "c-java-method",
       "text": "Java 方法需声明返回类型（或 void）与参数类型。",
-      "authority_refs": [3]
+      "authority_refs": [
+        3
+      ]
     }
   ],
   "snippets": {
@@ -81,12 +99,24 @@
   },
   "annotations": {
     "typescript": [
-      { "line": 2, "note": "name(params): returnType" },
-      { "line": 3, "note": "函数体：返回表达式" }
+      {
+        "line": 2,
+        "note": "name(params): returnType"
+      },
+      {
+        "line": 3,
+        "note": "函数体：返回表达式"
+      }
     ],
     "go": [
-      { "line": 4, "note": "func Name(params) returnType" },
-      { "line": 10, "note": "多返回值 (int, error)" }
+      {
+        "line": 4,
+        "note": "func Name(params) returnType"
+      },
+      {
+        "line": 10,
+        "note": "多返回值 (int, error)"
+      }
     ]
   },
   "quizzes": [
@@ -95,35 +125,72 @@
       "id": "q1",
       "prompt": "扫读一段陌生代码时，关于「函数」应优先确认的是？",
       "options": [
-        { "id": "a", "text": "作者喜欢的缩进风格" },
-        { "id": "b", "text": "入口名、输入参数、返回/错误通道" },
-        { "id": "c", "text": "文件在磁盘上的字节数" },
-        { "id": "d", "text": "是否使用了最新的语法糖" }
+        {
+          "id": "a",
+          "text": "作者喜欢的缩进风格"
+        },
+        {
+          "id": "b",
+          "text": "入口名、输入参数、返回/错误通道"
+        },
+        {
+          "id": "c",
+          "text": "文件在磁盘上的字节数"
+        },
+        {
+          "id": "d",
+          "text": "是否使用了最新的语法糖"
+        }
       ],
       "answer_id": "b",
       "explanation": "认读优先建立契约：谁调用、进什么、出什么。",
-      "claim_ids": ["c-ts-sig", "c-go-multi"]
+      "claim_ids": [
+        "c-ts-sig",
+        "c-go-multi"
+      ]
     },
     {
       "type": "single_choice",
       "id": "q2",
       "prompt": "Go 的 ParsePositive 示例用什么表达「失败」？",
       "options": [
-        { "id": "a", "text": "第二个返回值 error" },
-        { "id": "b", "text": "抛出 Exception" },
-        { "id": "c", "text": "返回 -1 魔法数且无 error" },
-        { "id": "d", "text": "进程直接 exit" }
+        {
+          "id": "a",
+          "text": "第二个返回值 error"
+        },
+        {
+          "id": "b",
+          "text": "抛出 Exception"
+        },
+        {
+          "id": "c",
+          "text": "返回 -1 魔法数且无 error"
+        },
+        {
+          "id": "d",
+          "text": "进程直接 exit"
+        }
       ],
       "answer_id": "a",
       "explanation": "多返回值中的 error 是 Go 的基本失败通道之一。",
-      "claim_ids": ["c-go-multi"]
+      "claim_ids": [
+        "c-go-multi"
+      ]
     },
     {
       "type": "intent",
       "id": "q3",
       "prompt": "用一句话说明「函数」在程序里的角色。",
       "reference_answer": "把可复用逻辑命名并规定输入输出，供其它代码调用。",
-      "keywords": ["复用", "输入", "输出", "调用", "逻辑", "参数", "返回"],
+      "keywords": [
+        "复用",
+        "输入",
+        "输出",
+        "调用",
+        "逻辑",
+        "参数",
+        "返回"
+      ],
       "explanation": "不必背语法，能说出契约即可。"
     }
   ],

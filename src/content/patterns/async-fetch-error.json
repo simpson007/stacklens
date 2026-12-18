@@ -1,13 +1,26 @@
 {
   "id": "async-fetch-error",
-  "title": "④ 远程拉数据（会翻车）",
-  "summary": "上阵课：六语言对照「请求 + 成功/失败」。要会 ③ 的错误通道，再看异步和界面写回。",
+  "title": "④ 异步请求与错误处理",
+  "summary": "六语言对照「发起请求 + 处理成功/失败响应」，重点关注错误传播与异步竞态写回。",
   "order": 4,
   "stage": "application",
   "level": "L3",
-  "tags": ["async", "http", "error-handling", "cross-stack", "进阶"],
+  "tags": [
+    "async",
+    "http",
+    "error-handling",
+    "cross-stack",
+    "进阶"
+  ],
   "status": "verified",
-  "languages": ["typescript", "vue", "react", "go", "python", "java"],
+  "languages": [
+    "typescript",
+    "vue",
+    "react",
+    "go",
+    "python",
+    "java"
+  ],
   "doc_versions": {
     "typescript": "5.x",
     "vue": "3.x",
@@ -16,13 +29,16 @@
     "python": "3.12",
     "java": "21"
   },
-  "prerequisites": ["functions-basics", "error-channels"],
+  "prerequisites": [
+    "functions-basics",
+    "error-channels"
+  ],
   "scan_order": [
     "请求从哪发出去",
     "成功时数据落到哪",
     "失败怎么告诉上层/界面（别吞）"
   ],
-  "intent": "远程拿数据：成功用结果，失败要让人知道。",
+  "intent": "发起远程数据请求，确保成功分支正确消费数据、失败与过期响应得到显式处理。",
   "authorities": [
     {
       "source": "official",
@@ -71,32 +87,44 @@
     {
       "id": "c-ts-async",
       "text": "TypeScript/JavaScript 中 async 函数返回 Promise，失败通常以 rejected Promise 或抛出的异常表现。",
-      "authority_refs": [0]
+      "authority_refs": [
+        0
+      ]
     },
     {
       "id": "c-vue-ref",
       "text": "Vue 3 组合式 API 常用 ref 保存异步结果与错误，供模板或其它逻辑读取。",
-      "authority_refs": [1]
+      "authority_refs": [
+        1
+      ]
     },
     {
       "id": "c-react-effect",
       "text": "React 中与外部数据源同步的请求常放在 Effect 中，并需处理组件卸载或依赖变化导致的过期响应。",
-      "authority_refs": [2]
+      "authority_refs": [
+        2
+      ]
     },
     {
       "id": "c-go-err",
       "text": "Go 惯例将 error 作为最后返回值；调用方用 if err != nil 处理失败。",
-      "authority_refs": [3]
+      "authority_refs": [
+        3
+      ]
     },
     {
       "id": "c-py-exc",
       "text": "Python 用 try/except 捕获异常；HTTP 客户端失败通常抛出异常而非错误码返回值。",
-      "authority_refs": [4]
+      "authority_refs": [
+        4
+      ]
     },
     {
       "id": "c-java-exc",
       "text": "Java 用异常表示许多失败路径；调用方可 catch 或继续向上抛出。",
-      "authority_refs": [5]
+      "authority_refs": [
+        5
+      ]
     }
   ],
   "snippets": {
@@ -109,19 +137,46 @@
   },
   "annotations": {
     "typescript": [
-      { "line": 3, "note": "async 函数：返回 Promise，内部可用 await" },
-      { "line": 5, "note": "非 2xx 时主动 throw，把失败变成 rejected Promise" },
-      { "line": 12, "note": "调用方 try/catch 处理失败" }
+      {
+        "line": 3,
+        "note": "async 函数：返回 Promise，内部可用 await"
+      },
+      {
+        "line": 5,
+        "note": "非 2xx 时主动 throw，把失败变成 rejected Promise"
+      },
+      {
+        "line": 12,
+        "note": "调用方 try/catch 处理失败"
+      }
     ],
     "go": [
-      { "line": 14, "note": "Get 的 error：网络层失败" },
-      { "line": 18, "note": "非 200 转成 error 返回值" },
-      { "line": 22, "note": "解码失败同样返回 error" }
+      {
+        "line": 14,
+        "note": "Get 的 error：网络层失败"
+      },
+      {
+        "line": 18,
+        "note": "非 200 转成 error 返回值"
+      },
+      {
+        "line": 22,
+        "note": "解码失败同样返回 error"
+      }
     ],
     "react": [
-      { "line": 10, "note": "Effect 依赖 id，id 变化会重新请求" },
-      { "line": 11, "note": "cancelled 防止过期响应写回状态" },
-      { "line": 22, "note": "清理函数：卸载或依赖变化时置位" }
+      {
+        "line": 10,
+        "note": "Effect 依赖 id，id 变化会重新请求"
+      },
+      {
+        "line": 11,
+        "note": "cancelled 防止过期响应写回状态"
+      },
+      {
+        "line": 22,
+        "note": "清理函数：卸载或依赖变化时置位"
+      }
     ]
   },
   "quizzes": [
@@ -130,35 +185,72 @@
       "id": "q1",
       "prompt": "Go 示例中，失败是如何交给调用方的？",
       "options": [
-        { "id": "a", "text": "抛出异常，调用方必须 catch" },
-        { "id": "b", "text": "作为最后返回值 error，调用方应检查 err != nil" },
-        { "id": "c", "text": "写入全局变量" },
-        { "id": "d", "text": "返回 null User" }
+        {
+          "id": "a",
+          "text": "抛出异常，调用方必须 catch"
+        },
+        {
+          "id": "b",
+          "text": "作为最后返回值 error，调用方应检查 err != nil"
+        },
+        {
+          "id": "c",
+          "text": "写入全局变量"
+        },
+        {
+          "id": "d",
+          "text": "返回 null User"
+        }
       ],
       "answer_id": "b",
       "explanation": "与 Effective Go 一致：error 作为返回值显式传递。",
-      "claim_ids": ["c-go-err"]
+      "claim_ids": [
+        "c-go-err"
+      ]
     },
     {
       "type": "single_choice",
       "id": "q2",
       "prompt": "React 示例里 cancelled 标志主要防止什么问题？",
       "options": [
-        { "id": "a", "text": "CSS 不生效" },
-        { "id": "b", "text": "过期的异步响应对已卸载或过期的请求写回 state" },
-        { "id": "c", "text": "TypeScript 类型报错" },
-        { "id": "d", "text": "HTTP 状态码不是 200" }
+        {
+          "id": "a",
+          "text": "CSS 不生效"
+        },
+        {
+          "id": "b",
+          "text": "过期的异步响应对已卸载或过期的请求写回 state"
+        },
+        {
+          "id": "c",
+          "text": "TypeScript 类型报错"
+        },
+        {
+          "id": "d",
+          "text": "HTTP 状态码不是 200"
+        }
       ],
       "answer_id": "b",
       "explanation": "Effect 清理时置 cancelled，避免竞态写回。参见 React 关于 Effect 与外部同步的说明。",
-      "claim_ids": ["c-react-effect"]
+      "claim_ids": [
+        "c-react-effect"
+      ]
     },
     {
       "type": "intent",
       "id": "q3",
       "prompt": "用一句话概括本模式的业务意图（不要抄代码）。",
       "reference_answer": "从远程拉取用户数据，成功则使用结果，失败则显式报错/展示错误。",
-      "keywords": ["远程", "请求", "错误", "成功", "数据", "失败", "fetch", "error"],
+      "keywords": [
+        "远程",
+        "请求",
+        "错误",
+        "成功",
+        "数据",
+        "失败",
+        "fetch",
+        "error"
+      ],
       "explanation": "抓住「远程获取 + 显式错误处理」即可，不必提具体 API 名。"
     }
   ],

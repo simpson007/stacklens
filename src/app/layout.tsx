@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "StackLens — 先读懂，再协作",
+  title: "StackLens — 多语言代码认读与对照练习",
   description:
-    "多语言对照认读 + 闯关考试。官方文档为据，AI 助教帮读。Vue / React / TS / Go / Python / Java。",
+    "面向全栈开发者的跨语言代码认读手册与测验工具，每条结论绑定官方文档来源。覆盖 Vue / React / TypeScript / Go / Python / Java。",
 };
 
 export default function RootLayout({
@@ -33,7 +33,7 @@ export default function RootLayout({
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <footer className="border-t border-zinc-900 py-6 text-center text-xs text-zinc-600">
-          StackLens · 绿标跟官方 · 紫标是 AI 助教 · 学得懂也能玩得爽
+          StackLens · 多语言代码认读手册 · 基于官方文档校验
         </footer>
       </body>
     </html>

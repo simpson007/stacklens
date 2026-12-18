@@ -49,16 +49,16 @@
       },
       {
         "id": "c",
-        "text": "button 标签名"
+        "text": "事件处理回调函数的引用"
       },
       {
         "id": "d",
-        "text": "文件扩展名"
+        "text": "组件内部的 JSX 渲染结构"
       }
     ],
     "answerId": "a",
-    "explain": "props 是外面塞进来的只读输入；自己变的数字用 state。",
-    "hint": "一个来自外面，一个是自己的小本本。",
+    "explain": "props 由父组件传入且应视为只读输入；组件内部变化的数据使用 state 管理。",
+    "hint": "区分外部只读输入与组件内部可变状态。",
     "difficulty": 1,
     "patternIds": [
       "component-props-state"
@@ -182,7 +182,7 @@
     ],
     "answerId": "b",
     "explain": "Python 常见是「抛异常 + try/except」。空 except 才可怕——错误被吞掉。",
-    "hint": "try 包住可能翻车的代码。",
+    "hint": "try 块包裹可能抛出异常的调用。",
     "difficulty": 2,
     "patternIds": [
       "error-channels"
@@ -195,7 +195,7 @@
     "options": [
       {
         "id": "a",
-        "text": "变量名好不好听"
+        "text": "代码注释的行数比例"
       },
       {
         "id": "b",
@@ -203,7 +203,7 @@
       },
       {
         "id": "c",
-        "text": "注释里有没有 emoji"
+        "text": "是否使用了尾随逗号"
       },
       {
         "id": "d",
@@ -211,8 +211,8 @@
       }
     ],
     "answerId": "b",
-    "explain": "错误通道决定故障怎么冒出来。AI 生成代码最爱空 catch。",
-    "hint": "和「哪里会翻车」有关。",
+    "explain": "错误通道决定故障怎么冒出来。需要重点排查空 catch 或忽略 error 返回值的情况。",
+    "hint": "关注异常和错误码的传播路径。",
     "difficulty": 2,
     "patternIds": [
       "error-channels",
@@ -264,15 +264,15 @@
       },
       {
         "id": "b",
-        "text": "最后一行有几个空格"
+        "text": "文件底部的版权声明年份"
       },
       {
         "id": "c",
-        "text": "作者喜欢的主题色"
+        "text": "局部临时变量的命名长度"
       },
       {
         "id": "d",
-        "text": "是否使用 emoji 注释"
+        "text": "是否按字母序排列 CSS 属性"
       }
     ],
     "answerId": "a",
@@ -473,11 +473,11 @@
   {
     "id": "ac-q4",
     "type": "single",
-    "prompt": "AI 生成异步代码最常见的坑是？",
+    "prompt": "异步请求代码审查中最常见的高危缺陷是？",
     "options": [
       {
         "id": "a",
-        "text": "变量名太短"
+        "text": "函数参数采用了对象解构"
       },
       {
         "id": "b",
@@ -485,16 +485,16 @@
       },
       {
         "id": "c",
-        "text": "注释写得太多"
+        "text": "使用了 async/await 语法"
       },
       {
         "id": "d",
-        "text": "用了官方推荐写法"
+        "text": "显式声明了函数返回值类型"
       }
     ],
     "answerId": "b",
     "explain": "认读时先盯这三样，修 Bug 会快很多。",
-    "hint": "想想「看起来成功、其实翻车」。",
+    "hint": "关注静默失败与过期响应写回。",
     "difficulty": 3,
     "patternIds": [
       "async-fetch-error",
@@ -582,7 +582,7 @@
       },
       {
         "id": "c",
-        "text": "变量名太短"
+        "text": "函数参数采用了对象解构"
       },
       {
         "id": "d",
@@ -630,7 +630,7 @@
   {
     "id": "boss-q1",
     "type": "single",
-    "prompt": "【Boss】下面三句话，哪句最能概括「异步拉数据」这组对照课的意图？",
+    "prompt": "【综合】下面三句话，哪句最能概括「异步拉数据」这组对照课的意图？",
     "options": [
       {
         "id": "a",
@@ -661,7 +661,7 @@
   {
     "id": "boss-q2",
     "type": "single",
-    "prompt": "【Boss】同一意图，Go 用 error 返回值，Python 用异常。认读时你该？",
+    "prompt": "【综合】同一意图，Go 用 error 返回值，Python 用异常。认读时你该？",
     "options": [
       {
         "id": "a",
@@ -692,11 +692,11 @@
   {
     "id": "boss-q3",
     "type": "single",
-    "prompt": "【Boss】HTTP handler 扫读三件套是？",
+    "prompt": "【综合】HTTP handler 扫读三件套是？",
     "options": [
       {
         "id": "a",
-        "text": "字体、主题、壁纸"
+        "text": "注释排版、缩进风格、空行数量"
       },
       {
         "id": "b",
@@ -704,7 +704,7 @@
       },
       {
         "id": "c",
-        "text": "Git 分支名、PR 标题、emoji"
+        "text": "静态资源压缩率与文件名哈希"
       },
       {
         "id": "d",
@@ -722,7 +722,7 @@
   {
     "id": "boss-q4",
     "type": "single",
-    "prompt": "【Boss】课上的「官方依据」和 AI 助教，谁说了算？",
+    "prompt": "【综合】课上的「官方依据」和 AI 助教，谁说了算？",
     "options": [
       {
         "id": "a",
@@ -752,11 +752,11 @@
   {
     "id": "boss-q5",
     "type": "single",
-    "prompt": "【Boss】拿到 AI 甩过来的一坨陌生代码，你的第一反应最好是？",
+    "prompt": "【综合】审查一段陌生或自动生成的代码时，合理的切入顺序是？",
     "options": [
       {
         "id": "a",
-        "text": "立刻整段复制再问一次 AI，自己一个字不看"
+        "text": "不做审查，直接交给工具二次改写"
       },
       {
         "id": "b",
@@ -764,16 +764,16 @@
       },
       {
         "id": "c",
-        "text": "先重写整个项目"
+        "text": "只检查变量命名风格，跳过异常分支"
       },
       {
         "id": "d",
-        "text": "先改主题色"
+        "text": "先统一调整空行与格式缩进"
       }
     ],
     "answerId": "b",
-    "explain": "认读能力 = 你自己有锚点。AI 是加速器，不是替代大脑。",
-    "hint": "本产品教的就是这个习惯。",
+    "explain": "先建立入口、数据流和错误通道三个锚点，再深入细节或借助工具辅助分析。",
+    "hint": "先标入口、数据流与错误边界。",
     "difficulty": 4,
     "patternIds": [
       "read-ai-code"
@@ -864,7 +864,7 @@
       },
       {
         "id": "c",
-        "text": "有没有用 emoji"
+        "text": "响应头是否包含自定义调试标识"
       },
       {
         "id": "d",
@@ -873,7 +873,7 @@
     ],
     "answerId": "a",
     "explain": "Handler 三件套：入、出、错。",
-    "hint": "boss-q3 同思路。"
+    "hint": "按请求入口、响应与错误返回顺序阅读。"
   },
   {
     "id": "hh-q2",
@@ -983,20 +983,20 @@
       },
       {
         "id": "b",
-        "text": "变量名是否押韵"
+        "text": "源文件所在的目录层级深度"
       },
       {
         "id": "c",
-        "text": "注释是否英文"
+        "text": "是否采用了单引号字符串"
       },
       {
         "id": "d",
-        "text": "缩进是否 2 空格"
+        "text": "函数定义是否集中在文件底部"
       }
     ],
     "answerId": "a",
     "explain": "同时推进 + 汇合 + 共享状态。",
-    "hint": "地图三问。"
+    "hint": "关注并发推进、结果汇合与共享状态。"
   },
   {
     "id": "fi-q1",
@@ -1293,15 +1293,15 @@
       },
       {
         "id": "b",
-        "text": "日志库 logo 好不好看"
+        "text": "日志行是否全部居中对齐"
       },
       {
         "id": "c",
-        "text": "是否必须用 emoji"
+        "text": "是否把所有正常请求都记为 ERROR 级别"
       },
       {
         "id": "d",
-        "text": "能否替代所有测试"
+        "text": "是否仅在本地开发环境输出日志"
       }
     ],
     "answerId": "a",

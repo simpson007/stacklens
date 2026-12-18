@@ -1,26 +1,41 @@
 {
   "id": "http-handler",
-  "title": "⑤ 接口：请求进、响应出",
-  "summary": "后端上阵：读 path、写状态码、错误变 4xx/5xx。建议先会函数 + 错误通道 + 一点异步直觉。",
+  "title": "⑤ HTTP 接口处理函数",
+  "summary": "对照各语言路由处理器：沿「路由入口 → 参数解析 → 响应状态码与错误返回」阅读。",
   "order": 5,
   "stage": "application",
   "level": "L3",
-  "tags": ["backend", "http", "go", "python", "java", "进阶"],
+  "tags": [
+    "backend",
+    "http",
+    "go",
+    "python",
+    "java",
+    "进阶"
+  ],
   "status": "verified",
-  "languages": ["go", "python", "java", "typescript"],
+  "languages": [
+    "go",
+    "python",
+    "java",
+    "typescript"
+  ],
   "doc_versions": {
     "go": "1.22+",
     "python": "3.12",
     "java": "21",
     "typescript": "5.x"
   },
-  "prerequisites": ["functions-basics", "error-channels"],
+  "prerequisites": [
+    "functions-basics",
+    "error-channels"
+  ],
   "scan_order": [
     "handler 入口在哪",
     "参数怎么读出来",
     "成功/失败各自回什么状态码和 body"
   ],
-  "intent": "接到 HTTP 请求，办事，再回状态码和内容。",
+  "intent": "接收 HTTP 请求、校验参数、执行业务逻辑，并返回明确的 HTTP 状态码与响应体。",
   "authorities": [
     {
       "source": "official",
@@ -55,22 +70,30 @@
     {
       "id": "c-go-handler",
       "text": "Go 标准库用 Handler / HandleFunc 将路径关联到处理函数，函数接收 ResponseWriter 与 Request。",
-      "authority_refs": [0]
+      "authority_refs": [
+        0
+      ]
     },
     {
       "id": "c-py-http",
       "text": "Python 标准库 http.server 提供基础 HTTP 服务与 handler 模型（生产中多用框架，但认读结构相似）。",
-      "authority_refs": [1]
+      "authority_refs": [
+        1
+      ]
     },
     {
       "id": "c-java-httpserver",
       "text": "Java JDK HttpServer 通过 HttpHandler 处理 HttpExchange（请求/响应）。",
-      "authority_refs": [2]
+      "authority_refs": [
+        2
+      ]
     },
     {
       "id": "c-ts-shape",
       "text": "与语言无关的 handler 形态是：读请求 → 业务 → 返回状态码与正文（具体 API 随运行时变化）。",
-      "authority_refs": [3]
+      "authority_refs": [
+        3
+      ]
     }
   ],
   "snippets": {
@@ -81,9 +104,18 @@
   },
   "annotations": {
     "go": [
-      { "line": 8, "note": "Handler 签名：ResponseWriter + Request" },
-      { "line": 10, "note": "参数校验失败 → 4xx" },
-      { "line": 14, "note": "成功 → JSON 响应" }
+      {
+        "line": 8,
+        "note": "Handler 签名：ResponseWriter + Request"
+      },
+      {
+        "line": 10,
+        "note": "参数校验失败 → 4xx"
+      },
+      {
+        "line": 14,
+        "note": "成功 → JSON 响应"
+      }
     ]
   },
   "quizzes": [
@@ -92,35 +124,70 @@
       "id": "q1",
       "prompt": "Go GetUser 在 id 为空时做了什么？",
       "options": [
-        { "id": "a", "text": "忽略并返回 200 空对象" },
-        { "id": "b", "text": "http.Error 写入 400 并 return" },
-        { "id": "c", "text": "os.Exit(1)" },
-        { "id": "d", "text": "抛出未检查异常" }
+        {
+          "id": "a",
+          "text": "忽略并返回 200 空对象"
+        },
+        {
+          "id": "b",
+          "text": "http.Error 写入 400 并 return"
+        },
+        {
+          "id": "c",
+          "text": "os.Exit(1)"
+        },
+        {
+          "id": "d",
+          "text": "抛出未检查异常"
+        }
       ],
       "answer_id": "b",
       "explanation": "错误路径显式写 HTTP 状态并返回。",
-      "claim_ids": ["c-go-handler"]
+      "claim_ids": [
+        "c-go-handler"
+      ]
     },
     {
       "type": "single_choice",
       "id": "q2",
       "prompt": "认读 HTTP handler 时最有用的三元组是？",
       "options": [
-        { "id": "a", "text": "字体、字号、行高" },
-        { "id": "b", "text": "入口、入参、成功/错误响应" },
-        { "id": "c", "text": "Git 分支名" },
-        { "id": "d", "text": "IDE 主题" }
+        {
+          "id": "a",
+          "text": "日志颜色、缩进风格、注释行数"
+        },
+        {
+          "id": "b",
+          "text": "入口、入参、成功/错误响应"
+        },
+        {
+          "id": "c",
+          "text": "静态资源压缩率与缓存头"
+        },
+        {
+          "id": "d",
+          "text": "数据库连接池的最大闲置时间"
+        }
       ],
       "answer_id": "b",
       "explanation": "与扫读顺序一致，便于跨框架迁移。",
-      "claim_ids": ["c-ts-shape", "c-go-handler"]
+      "claim_ids": [
+        "c-ts-shape",
+        "c-go-handler"
+      ]
     },
     {
       "type": "intent",
       "id": "q3",
       "prompt": "一句话描述 HTTP handler 的职责。",
       "reference_answer": "接收 HTTP 请求，执行逻辑，返回状态码和响应体。",
-      "keywords": ["请求", "响应", "状态", "HTTP", "处理"],
+      "keywords": [
+        "请求",
+        "响应",
+        "状态",
+        "HTTP",
+        "处理"
+      ],
       "explanation": "抓住请求-响应边界即可。"
     }
   ],

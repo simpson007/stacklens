@@ -188,11 +188,11 @@ export function ChallengeRunner({
       <div className="mx-auto max-w-lg space-y-6 px-4 py-10">
         <div className="rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900 to-zinc-950 p-6">
           <p className="mb-1 text-xs font-medium text-amber-400">
-            {challenge.kind === "daily" && "每日限定 · 经验加成"}
-            {challenge.kind === "revenge" && "错题复仇 · 打脸专场"}
-            {challenge.kind === "drill" && "模式速刷"}
+            {challenge.kind === "daily" && "每日练习 · 经验加成"}
+            {challenge.kind === "revenge" && "错题回顾"}
+            {challenge.kind === "drill" && "专题练习"}
             {(!challenge.kind || challenge.kind === "standard") &&
-              "闯关 · 练扫读肌肉"}
+              "分级代码认读测验"}
           </p>
           <h1 className="mb-2 text-2xl font-semibold text-white">
             {challenge.title}
@@ -224,7 +224,7 @@ export function ChallengeRunner({
             onClick={start}
             className="w-full rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 py-3 text-sm font-semibold text-zinc-950 shadow-lg shadow-orange-900/30 hover:brightness-110"
           >
-            开始，冲！
+            开始测验
           </button>
         </div>
       </div>
@@ -235,10 +235,10 @@ export function ChallengeRunner({
     const ratio = total ? correctCount / total : 0;
     const cheer =
       ratio >= 1
-        ? "完美！扫读肌肉在发光。"
+        ? "全部答对，本组模式已扎实掌握。"
         : ratio >= 0.7
-          ? "很稳。错的可以去「错题复仇」再锤一轮。"
-          : "先活下来也算赢。回模式库补一补，再来。";
+          ? "掌握情况良好，错题已归档，可在错题回顾中复盘。"
+          : "建议回到模式库对照官方说明再看一遍核心规则。";
 
     return (
       <div className="mx-auto max-w-lg space-y-6 px-4 py-10">
@@ -267,7 +267,7 @@ export function ChallengeRunner({
           </p>
           {challenge.markDaily && (
             <p className="relative mt-2 text-sm text-amber-200">
-              每日挑战完成！回大厅开打卡宝箱 🎁
+              今日练习已完成，可返回测验中心领取当日奖励。
             </p>
           )}
           <p className="relative mt-2 text-sm text-zinc-400">{cheer}</p>
@@ -295,7 +295,7 @@ export function ChallengeRunner({
               href="/challenge/revenge"
               className="flex-1 rounded-xl border border-rose-800/50 py-2.5 text-center text-sm text-rose-300 hover:bg-rose-950/30"
             >
-              错题复仇
+              错题回顾
             </Link>
           )}
         </div>

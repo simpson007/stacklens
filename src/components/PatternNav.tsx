@@ -59,7 +59,7 @@ export function PatternNav({
             href="/challenge/boss-cross-stack"
             className="text-xs text-amber-400 hover:underline"
           >
-            主线学完 → 去打 Boss
+            主线已完成 → 进入综合测验
           </Link>
         )}
       </div>

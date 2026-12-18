@@ -1,25 +1,36 @@
 {
   "id": "forms-input",
-  "title": "⑫ 表单：用户打的字去哪了",
-  "summary": "上阵（前端）：受控输入、提交、校验。AI 生成表单时先找 value/onChange 和 submit。",
+  "title": "⑫ 表单状态与受控输入",
+  "summary": "对照 React 受控组件与 Vue 双向绑定：追踪用户输入如何写入状态并在提交时校验。",
   "order": 12,
   "stage": "application",
   "level": "L3",
-  "tags": ["forms", "frontend", "react", "vue"],
+  "tags": [
+    "forms",
+    "frontend",
+    "react",
+    "vue"
+  ],
   "status": "verified",
-  "languages": ["react", "vue", "typescript"],
+  "languages": [
+    "react",
+    "vue",
+    "typescript"
+  ],
   "doc_versions": {
     "react": "19 docs",
     "vue": "3.x",
     "typescript": "5.x"
   },
-  "prerequisites": ["component-props-state"],
+  "prerequisites": [
+    "component-props-state"
+  ],
   "scan_order": [
     "输入框的值存在哪（state / v-model）",
     "谁在 onChange / @input 里更新",
     "提交时读什么、有没有校验"
   ],
-  "intent": "收集用户输入，保存在组件状态中，并在提交时使用或校验。",
+  "intent": "将表单输入绑定到组件状态，在提交阶段统一执行校验与接口提交。",
   "authorities": [
     {
       "source": "official",
@@ -47,17 +58,23 @@
     {
       "id": "c-react-events",
       "text": "React 用事件处理函数响应输入，常用 state 保存输入值（受控组件模式）。",
-      "authority_refs": [0]
+      "authority_refs": [
+        0
+      ]
     },
     {
       "id": "c-vue-vmodel",
       "text": "Vue 用 v-model 简化表单元素与状态的双向绑定。",
-      "authority_refs": [1]
+      "authority_refs": [
+        1
+      ]
     },
     {
       "id": "c-ts-form-shape",
       "text": "TypeScript 可描述表单数据形状，减少字段名拼写错误。",
-      "authority_refs": [2]
+      "authority_refs": [
+        2
+      ]
     }
   ],
   "snippets": {
@@ -67,10 +84,21 @@
   },
   "annotations": {
     "react": [
-      { "line": 4, "note": "state 存输入" },
-      { "line": 11, "note": "受控：value + onChange" }
+      {
+        "line": 4,
+        "note": "state 存输入"
+      },
+      {
+        "line": 11,
+        "note": "受控：value + onChange"
+      }
     ],
-    "vue": [{ "line": 10, "note": "v-model 双向绑定" }]
+    "vue": [
+      {
+        "line": 10,
+        "note": "v-model 双向绑定"
+      }
+    ]
   },
   "quizzes": [
     {
@@ -78,35 +106,68 @@
       "id": "q1",
       "prompt": "React 受控输入最关键的一对是？",
       "options": [
-        { "id": "a", "text": "value + onChange 接到 state" },
-        { "id": "b", "text": "只有 className" },
-        { "id": "c", "text": "只有 placeholder" },
-        { "id": "d", "text": "必须用 v-model 关键字" }
+        {
+          "id": "a",
+          "text": "value + onChange 接到 state"
+        },
+        {
+          "id": "b",
+          "text": "仅设置 defaultValue 且不监听变更"
+        },
+        {
+          "id": "c",
+          "text": "直接通过 document.getElementById 轮询读取"
+        },
+        {
+          "id": "d",
+          "text": "必须将表单值写入全局变量 window"
+        }
       ],
       "answer_id": "a",
       "explanation": "值在 React state 里，事件写回。",
-      "claim_ids": ["c-react-events"]
+      "claim_ids": [
+        "c-react-events"
+      ]
     },
     {
       "type": "single_choice",
       "id": "q2",
       "prompt": "Vue 里简化表单绑定的常见指令是？",
       "options": [
-        { "id": "a", "text": "v-model" },
-        { "id": "b", "text": "go func" },
-        { "id": "c", "text": "Optional" },
-        { "id": "d", "text": "defer" }
+        {
+          "id": "a",
+          "text": "v-model"
+        },
+        {
+          "id": "b",
+          "text": "go func"
+        },
+        {
+          "id": "c",
+          "text": "Optional"
+        },
+        {
+          "id": "d",
+          "text": "defer"
+        }
       ],
       "answer_id": "a",
       "explanation": "官方表单绑定章节。",
-      "claim_ids": ["c-vue-vmodel"]
+      "claim_ids": [
+        "c-vue-vmodel"
+      ]
     },
     {
       "type": "intent",
       "id": "q3",
       "prompt": "表单模式一句话？",
       "reference_answer": "把用户输入存进状态，提交时读取并校验。",
-      "keywords": ["输入", "状态", "提交", "校验"],
+      "keywords": [
+        "输入",
+        "状态",
+        "提交",
+        "校验"
+      ],
       "explanation": "收集与使用。"
     }
   ],

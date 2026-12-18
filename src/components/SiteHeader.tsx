@@ -6,8 +6,8 @@ import { SfxToggle } from "@/components/SfxToggle";
 const links = [
   { href: "/patterns", label: "模式库", icon: Layers },
   { href: "/paths", label: "学习路线", icon: Route },
-  { href: "/challenge", label: "闯关", icon: Swords },
-  { href: "/settings", label: "AI 设置", icon: Settings },
+  { href: "/challenge", label: "测验", icon: Swords },
+  { href: "/settings", label: "模型设置", icon: Settings },
 ];
 
 export function SiteHeader() {
@@ -24,7 +24,7 @@ export function SiteHeader() {
           <span className="truncate">
             StackLens
             <span className="ml-2 hidden text-xs font-normal text-zinc-500 md:inline">
-              先读懂，再协作
+              多语言代码认读
             </span>
           </span>
         </Link>

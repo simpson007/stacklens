@@ -6,8 +6,7 @@ export default function PathsPage() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="mb-2 text-2xl font-semibold">学习路线</h1>
       <p className="mb-8 max-w-2xl text-sm leading-relaxed text-zinc-500">
-        每条路线内部都按从易到难排好了。第一次来请走「主线」；
-        有基础再选特训。学到一半想刷题，去闯关。
+        每条路线均按前置依赖排序。初次使用推荐从完整主线开始，有特定目标可直接切入专题路线。
       </p>
       <div className="grid gap-4">
         {paths.map((p) => (

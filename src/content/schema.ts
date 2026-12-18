@@ -100,26 +100,26 @@ export const STAGE_META: Record<
   { label: string; blurb: string; order: number; color: string }
 > = {
   foundation: {
-    label: "第 1 阶 · 打底",
-    blurb: "先认入口和基本构件，不急着啃异步和框架细节。",
+    label: "第 1 阶 · 基础",
+    blurb: "先掌握函数入口、组件状态与基本控制流，建立跨语言阅读基准。",
     order: 1,
     color: "#34d399",
   },
   bridge: {
-    label: "第 2 阶 · 搭桥",
-    blurb: "把「失败怎么走」和「界面怎么变」接上，跨语言对照开始有感觉。",
+    label: "第 2 阶 · 进阶",
+    blurb: "聚焦错误处理、空值收窄与模块化组织，理解不同语言的表达差异。",
     order: 2,
     color: "#38bdf8",
   },
   application: {
-    label: "第 3 阶 · 上阵",
-    blurb: "真实场景：请求、竞态、HTTP 进出。修 Bug 会用到。",
+    label: "第 3 阶 · 工程实践",
+    blurb: "覆盖异步请求、HTTP 接口、中间件、并发与配置管理等真实业务场景。",
     order: 3,
     color: "#a78bfa",
   },
   synthesis: {
-    label: "第 4 阶 · 融会",
-    blurb: "综合扫读、风险意识和 AI 协作习惯。",
+    label: "第 4 阶 · 综合审查",
+    blurb: "结合测试、日志与代码审查习惯，系统化核查复杂逻辑与生成代码。",
     order: 4,
     color: "#fbbf24",
   },

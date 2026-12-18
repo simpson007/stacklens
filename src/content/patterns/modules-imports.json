@@ -1,26 +1,38 @@
 {
   "id": "modules-imports",
-  "title": "⑦ 模块：从哪引进来",
-  "summary": "搭桥：import / package / 导出。大文件扫读前先搞清「代码从哪来、暴露了啥」。",
+  "title": "⑦ 模块依赖与导出边界",
+  "summary": "阅读陌生大文件前先看顶部 import 与导出符号，理清外部依赖与对外暴露的接口。",
   "order": 7,
   "stage": "bridge",
   "level": "L2",
-  "tags": ["modules", "import", "package", "cross-stack"],
+  "tags": [
+    "modules",
+    "import",
+    "package",
+    "cross-stack"
+  ],
   "status": "verified",
-  "languages": ["typescript", "go", "python", "java"],
+  "languages": [
+    "typescript",
+    "go",
+    "python",
+    "java"
+  ],
   "doc_versions": {
     "typescript": "5.x",
     "go": "1.22+",
     "python": "3.12",
     "java": "21"
   },
-  "prerequisites": ["functions-basics"],
+  "prerequisites": [
+    "functions-basics"
+  ],
   "scan_order": [
     "文件顶部：引入了哪些外部能力",
     "本文件导出/公开了什么（export、大写、public）",
     "调用点用的名字对应哪个模块"
   ],
-  "intent": "把代码拆成可复用单元：从别处引入，或把自己的能力暴露出去。",
+  "intent": "通过导入声明定位依赖来源，通过导出规则确认模块边界与可见性。",
   "authorities": [
     {
       "source": "official",
@@ -55,22 +67,30 @@
     {
       "id": "c-ts-mod",
       "text": "TypeScript/JavaScript 常用 import/export 在模块间共享符号。",
-      "authority_refs": [0]
+      "authority_refs": [
+        0
+      ]
     },
     {
       "id": "c-go-export",
       "text": "Go 中标识符首字母大写表示可被其它包引用（导出）。",
-      "authority_refs": [1]
+      "authority_refs": [
+        1
+      ]
     },
     {
       "id": "c-py-import",
       "text": "Python 用 import / from ... import 载入模块中的名字。",
-      "authority_refs": [2]
+      "authority_refs": [
+        2
+      ]
     },
     {
       "id": "c-java-pkg",
       "text": "Java 用 package 声明归属，用 import 引用其它包中的类型。",
-      "authority_refs": [3]
+      "authority_refs": [
+        3
+      ]
     }
   ],
   "snippets": {
@@ -81,11 +101,20 @@
   },
   "annotations": {
     "typescript": [
-      { "line": 2, "note": "export：暴露给别的文件" },
-      { "line": 7, "note": "import：从相对路径引入" }
+      {
+        "line": 2,
+        "note": "export：暴露给别的文件"
+      },
+      {
+        "line": 7,
+        "note": "import：从相对路径引入"
+      }
     ],
     "go": [
-      { "line": 4, "note": "Add 大写 = 导出" }
+      {
+        "line": 4,
+        "note": "Add 大写 = 导出"
+      }
     ]
   },
   "quizzes": [
@@ -94,35 +123,70 @@
       "id": "q1",
       "prompt": "打开一个陌生大文件，扫读模块时优先看？",
       "options": [
-        { "id": "a", "text": "文件末尾的空白行数" },
-        { "id": "b", "text": "顶部 import 和本文件导出了什么" },
-        { "id": "c", "text": "只看注释里的 emoji" },
-        { "id": "d", "text": "Git blame 作者头像" }
+        {
+          "id": "a",
+          "text": "文件底部的版权声明年份"
+        },
+        {
+          "id": "b",
+          "text": "顶部 import 和本文件导出了什么"
+        },
+        {
+          "id": "c",
+          "text": "逐行从最后一行倒序阅读实现细节"
+        },
+        {
+          "id": "d",
+          "text": "先检查所有局部临时变量的命名长度"
+        }
       ],
       "answer_id": "b",
       "explanation": "依赖从哪来、对外提供什么，决定你怎么往下读。",
-      "claim_ids": ["c-ts-mod"]
+      "claim_ids": [
+        "c-ts-mod"
+      ]
     },
     {
       "type": "single_choice",
       "id": "q2",
       "prompt": "Go 里其它包想调用的函数，名字通常？",
       "options": [
-        { "id": "a", "text": "必须全小写" },
-        { "id": "b", "text": "首字母大写（导出）" },
-        { "id": "c", "text": "必须带 export 关键字" },
-        { "id": "d", "text": "必须写在 main 包" }
+        {
+          "id": "a",
+          "text": "必须全小写"
+        },
+        {
+          "id": "b",
+          "text": "首字母大写（导出）"
+        },
+        {
+          "id": "c",
+          "text": "必须带 export 关键字"
+        },
+        {
+          "id": "d",
+          "text": "必须写在 main 包"
+        }
       ],
       "answer_id": "b",
       "explanation": "可见性由首字母大小写控制。",
-      "claim_ids": ["c-go-export"]
+      "claim_ids": [
+        "c-go-export"
+      ]
     },
     {
       "type": "intent",
       "id": "q3",
       "prompt": "模块机制一句话？",
       "reference_answer": "把代码拆开，从别处引入，或把自己的能力导出给别人用。",
-      "keywords": ["引入", "导出", "模块", "包", "import", "拆"],
+      "keywords": [
+        "引入",
+        "导出",
+        "模块",
+        "包",
+        "import",
+        "拆"
+      ],
       "explanation": "组织代码的边界。"
     }
   ],

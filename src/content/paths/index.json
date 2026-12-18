@@ -1,9 +1,9 @@
 [
   {
     "id": "main-ladder",
-    "title": "主线：从易到难 15 课",
-    "description": "默认完整路线。①函数 → ②组件 → ③错误 → ④异步 → ⑤HTTP → ⑥类型与空 → ⑦模块 → ⑧列表 → ⑨中间件 → ⑩读 AI → ⑪并发 → ⑫表单 → ⑬配置 → ⑭测试 → ⑮日志。",
-    "audience": "所有人（第一次来就走这条）",
+    "title": "完整主线：15 个核心代码模式",
+    "description": "按前置依赖排序的完整路线：①函数 → ②组件 → ③错误处理 → ④异步请求 → ⑤HTTP 接口 → ⑥类型与空值 → ⑦模块导入 → ⑧集合遍历 → ⑨中间件 → ⑩代码审查 → ⑪并发控制 → ⑫表单状态 → ⑬环境配置 → ⑭测试阅读 → ⑮日志与可观测性。",
+    "audience": "希望系统建立跨语言代码阅读能力的开发者",
     "estimated_hours": 12,
     "pattern_ids": [
       "functions-basics",
@@ -25,9 +25,9 @@
   },
   {
     "id": "quick-start",
-    "title": "极速打底（前 5 课）",
-    "description": "时间紧先爬前半段：函数到 HTTP。回头再补类型、模块和融会课。",
-    "audience": "周末突击 / 先求能修简单 Bug",
+    "title": "快速入门（前 5 课）",
+    "description": "集中掌握最高频的 5 类模式：函数定义、组件状态、错误传递、异步请求与 HTTP 接口。",
+    "audience": "时间有限，需要快速上手读懂常规业务代码",
     "estimated_hours": 4,
     "pattern_ids": [
       "functions-basics",
@@ -39,9 +39,9 @@
   },
   {
     "id": "frontend-to-backend",
-    "title": "前端补后端（按难度）",
-    "description": "函数与错误打底，再上异步、HTTP、中间件、配置与日志。",
-    "audience": "前端 / AI 全栈",
+    "title": "前端转全栈 / 后端速览",
+    "description": "从函数与错误处理切入，重点覆盖异步请求、HTTP 接口、中间件管道、环境配置与结构化日志。",
+    "audience": "熟悉前端、需要阅读 Go / Python / Java 后端代码",
     "estimated_hours": 6,
     "pattern_ids": [
       "functions-basics",
@@ -56,9 +56,9 @@
   },
   {
     "id": "frontend-frameworks",
-    "title": "前端向",
-    "description": "函数 → 组件 → 类型与空 → 异步 → 表单 → 读 AI 前端代码。",
-    "audience": "主攻 Vue/React",
+    "title": "前端核心模式对照",
+    "description": "聚焦 Vue / React / TypeScript 高频场景：函数、组件状态、类型收窄、异步请求、表单受控流与代码审查。",
+    "audience": "主攻前端与跨框架对照",
     "estimated_hours": 4,
     "pattern_ids": [
       "functions-basics",
@@ -71,9 +71,9 @@
   },
   {
     "id": "ai-bugfix",
-    "title": "修 Bug / 审 AI 特训",
-    "description": "中后段：错误、空值、异步、接口、中间件、测试与日志，最后融会读 AI 代码。新手请先走主线前 5 课。",
-    "audience": "已有一点基础",
+    "title": "排障与代码审查专题",
+    "description": "聚焦线上排障高频链路：错误传播、空值处理、异步竞态、接口中间件、测试断言、日志留痕与生成代码审查。",
+    "audience": "具备基础语法经验，侧重 Code Review 与排障",
     "estimated_hours": 5,
     "pattern_ids": [
       "error-channels",

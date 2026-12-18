@@ -22,24 +22,24 @@ export default function HomePage() {
     <div className="mx-auto max-w-6xl px-4 py-12">
       <section className="mb-10 max-w-3xl">
         <p className="mb-3 text-sm font-medium text-emerald-400">
-          AI 写得飞快？你得先看得懂
+          跨语言代码阅读与对照训练
         </p>
         <h1 className="mb-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-          不求精通，
+          快速读懂陌生技术栈的
           <span className="bg-gradient-to-r from-emerald-400 to-sky-400 bg-clip-text text-transparent">
-            先求读懂
+            核心模式
           </span>
         </h1>
         <p className="mb-6 text-lg leading-relaxed text-zinc-400">
-          主线 {mainIds.length} 课由易到难：打底 → 搭桥 → 上阵 → 融会。
-          一课一课爬；手痒了再去闯关刷题。
+          将 {mainIds.length} 个高频工程模式按难度编排（基础 → 进阶 → 工程实践 → 综合审查），
+          用 TypeScript / Vue / React / Go / Python / Java 横向对照，并附官方技术文档引用。
         </p>
         <div className="flex flex-wrap gap-3">
           <Link
             href={`/paths/${mainPath.id}`}
             className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-emerald-500"
           >
-            从主线第 1 课开始
+            按主线路线开始
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
@@ -47,14 +47,14 @@ export default function HomePage() {
             className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 shadow-lg shadow-orange-900/20 hover:brightness-110"
           >
             <Swords className="h-4 w-4" />
-            闯关（关卡也由易到难）
+            进入分级测验
           </Link>
           <Link
             href="/settings"
             className="inline-flex items-center gap-2 rounded-lg border border-violet-800/60 px-4 py-2.5 text-sm font-medium text-violet-200 hover:bg-violet-950/40"
           >
             <Bot className="h-4 w-4" />
-            接上 AI 助教
+            配置自备模型（BYOK）
           </Link>
         </div>
       </section>
@@ -95,26 +95,26 @@ export default function HomePage() {
         {[
           {
             icon: BookMarked,
-            title: "先易后难",
-            body: "主线 15 课排好序，带上一课/下一课，不让你乱跳。",
+            title: "循序渐进",
+            body: "15 个核心模式按前置依赖排序，支持逐课串联阅读。",
             color: "text-sky-400",
           },
           {
             icon: Swords,
-            title: "闯关也递进",
-            body: "热身 → 错误 → 异步 → Boss。每日题前易后难。",
+            title: "分级测验",
+            body: "涵盖语法基础、错误处理、异步并发与综合审查，并支持错题回顾。",
             color: "text-amber-400",
           },
           {
             icon: ShieldCheck,
-            title: "不学错",
-            body: "知识点挂官方链接。绿标课本，紫标 AI 助教。",
+            title: "官方文档校验",
+            body: "每条结论均关联语言或框架官方文档 URL，拒绝拍脑袋总结。",
             color: "text-emerald-400",
           },
           {
             icon: Bot,
-            title: "卡住就问",
-            body: "自带 Key 连模型，只根据本课内容答。",
+            title: "上下文问答",
+            body: "支持自带 API Key 接入兼容模型，仅围绕当前课程代码作答。",
             color: "text-violet-400",
           },
         ].map(({ icon: Icon, title, body, color }) => (
@@ -133,20 +133,20 @@ export default function HomePage() {
         <div>
           <p className="mb-1 inline-flex items-center gap-1 text-xs font-medium text-amber-400">
             <Sparkles className="h-3.5 w-3.5" />
-            两种节奏
+            学练结合
           </p>
           <h2 className="text-lg font-semibold text-zinc-50">
-            稳着学走主线；想刷爽感去闯关。
+            系统阅读走学习路线，检验掌握度直接做分级测验。
           </h2>
           <p className="mt-1 text-sm text-zinc-500">
-            关卡 XP 解锁也是由易到难，和课程阶梯对齐。
+            测验难度与课程阶梯对齐，答错的题目会自动归档至错题本。
           </p>
         </div>
         <Link
           href="/challenge"
           className="mt-4 inline-flex shrink-0 items-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-amber-400 sm:mt-0"
         >
-          进入闯关大厅
+          进入测验中心
           <ArrowRight className="h-4 w-4" />
         </Link>
       </section>

@@ -1,25 +1,35 @@
 {
   "id": "tests-reading",
-  "title": "⑭ 测试代码怎么读",
-  "summary": "融会：测试是可执行文档。先看名字和断言，再看 Arrange-Act-Assert。",
+  "title": "⑭ 测试代码阅读（AAA 模式）",
+  "summary": "把单元测试当作可执行规格：先读用例名与断言，再回看 Arrange-Act-Assert 结构。",
   "order": 14,
   "stage": "synthesis",
   "level": "L3",
-  "tags": ["testing", "cross-stack", "reading"],
+  "tags": [
+    "testing",
+    "cross-stack",
+    "reading"
+  ],
   "status": "verified",
-  "languages": ["go", "typescript", "python"],
+  "languages": [
+    "go",
+    "typescript",
+    "python"
+  ],
   "doc_versions": {
     "go": "1.22+",
     "typescript": "5.x",
     "python": "3.12"
   },
-  "prerequisites": ["functions-basics"],
+  "prerequisites": [
+    "functions-basics"
+  ],
   "scan_order": [
     "测试函数/用例名叫什么（在测啥）",
     "准备了什么数据（Arrange）",
     "调用了什么、断言期望什么（Act / Assert）"
   ],
-  "intent": "用自动化用例描述期望行为：给定输入，调用目标，检查输出或副作用。",
+  "intent": "通过测试用例名称与断言快速确认目标函数的输入契约与期望输出。",
   "authorities": [
     {
       "source": "official",
@@ -47,17 +57,23 @@
     {
       "id": "c-go-test",
       "text": "Go 标准测试函数命名为 TestXxx 并接收 *testing.T。",
-      "authority_refs": [0]
+      "authority_refs": [
+        0
+      ]
     },
     {
       "id": "c-test-structure",
       "text": "跨语言测试认读可统一为：准备 → 调用 → 断言。",
-      "authority_refs": [1]
+      "authority_refs": [
+        1
+      ]
     },
     {
       "id": "c-py-unittest",
       "text": "Python 标准库 unittest 提供用例与 assert* 断言。",
-      "authority_refs": [2]
+      "authority_refs": [
+        2
+      ]
     }
   ],
   "snippets": {
@@ -67,8 +83,14 @@
   },
   "annotations": {
     "go": [
-      { "line": 5, "note": "Test 前缀 + *testing.T" },
-      { "line": 7, "note": "断言失败用 t.Fatalf" }
+      {
+        "line": 5,
+        "note": "Test 前缀 + *testing.T"
+      },
+      {
+        "line": 7,
+        "note": "断言失败用 t.Fatalf"
+      }
     ]
   },
   "quizzes": [
@@ -77,35 +99,69 @@
       "id": "q1",
       "prompt": "读测试时最有用的顺序是？",
       "options": [
-        { "id": "a", "text": "先看断言和用例名，再看准备数据" },
-        { "id": "b", "text": "只看 import 字母序" },
-        { "id": "c", "text": "先删所有测试" },
-        { "id": "d", "text": "只看运行时间" }
+        {
+          "id": "a",
+          "text": "先看断言和用例名，再看准备数据"
+        },
+        {
+          "id": "b",
+          "text": "先通读所有 mock 工具函数的内部实现"
+        },
+        {
+          "id": "c",
+          "text": "跳过断言，只关注测试夹具的初始化代码"
+        },
+        {
+          "id": "d",
+          "text": "只看测试文件的代码行数"
+        }
       ],
       "answer_id": "a",
       "explanation": "名字和断言说明「期望行为」。",
-      "claim_ids": ["c-test-structure"]
+      "claim_ids": [
+        "c-test-structure"
+      ]
     },
     {
       "type": "single_choice",
       "id": "q2",
       "prompt": "Go 测试函数常见签名特征是？",
       "options": [
-        { "id": "a", "text": "TestXxx(t *testing.T)" },
-        { "id": "b", "text": "main(String[] args)" },
-        { "id": "c", "text": "useEffect(() => {})" },
-        { "id": "d", "text": "def test 不能带 self" }
+        {
+          "id": "a",
+          "text": "TestXxx(t *testing.T)"
+        },
+        {
+          "id": "b",
+          "text": "main(String[] args)"
+        },
+        {
+          "id": "c",
+          "text": "func main()"
+        },
+        {
+          "id": "d",
+          "text": "public static void main(String[] args)"
+        }
       ],
       "answer_id": "a",
       "explanation": "标准 testing 包约定。",
-      "claim_ids": ["c-go-test"]
+      "claim_ids": [
+        "c-go-test"
+      ]
     },
     {
       "type": "intent",
       "id": "q3",
       "prompt": "测试代码对认读的价值？",
       "reference_answer": "用例子说明期望行为，是可执行的说明文档。",
-      "keywords": ["期望", "行为", "断言", "例子", "文档"],
+      "keywords": [
+        "期望",
+        "行为",
+        "断言",
+        "例子",
+        "文档"
+      ],
       "explanation": "行为说明书。"
     }
   ],

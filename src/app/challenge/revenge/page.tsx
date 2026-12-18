@@ -31,13 +31,13 @@ export default function RevengePage() {
           错题本是空的
         </h1>
         <p className="mb-6 text-sm text-zinc-500">
-          先去打几关，答错的题会自动进来。到时候再回来复仇。
+          完成任意测验后，答错的题目会自动归档到这里方便集中复习。
         </p>
         <Link
           href="/challenge"
           className="inline-block rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-zinc-950"
         >
-          回闯关大厅
+          返回测验中心
         </Link>
       </div>
     );

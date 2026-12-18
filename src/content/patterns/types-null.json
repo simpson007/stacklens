@@ -1,26 +1,39 @@
 {
   "id": "types-null",
-  "title": "⑥ 类型与「空」",
-  "summary": "打底加餐：类型写在哪、null/nil/None/Optional 长啥样。读 AI 代码时先分清「有值」和「没值」。",
+  "title": "⑥ 类型标注与空值安全",
+  "summary": "对照 TypeScript / Go / Python / Java 的空值表示（null / nil / None / Optional）与判空习惯。",
   "order": 6,
   "stage": "bridge",
   "level": "L2",
-  "tags": ["types", "null", "optional", "cross-stack", "进阶"],
+  "tags": [
+    "types",
+    "null",
+    "optional",
+    "cross-stack",
+    "进阶"
+  ],
   "status": "verified",
-  "languages": ["typescript", "go", "python", "java"],
+  "languages": [
+    "typescript",
+    "go",
+    "python",
+    "java"
+  ],
   "doc_versions": {
     "typescript": "5.x",
     "go": "1.22+",
     "python": "3.12",
     "java": "21"
   },
-  "prerequisites": ["functions-basics"],
+  "prerequisites": [
+    "functions-basics"
+  ],
   "scan_order": [
     "变量/参数旁有没有类型标注",
     "有没有 null / undefined / nil / None 可能",
     "调用前有没有判空或 Optional 拆包"
   ],
-  "intent": "说清楚「这个格子里装什么」以及「可能没有值」时怎么表示、怎么安全使用。",
+  "intent": "明确变量允许的类型集合及缺失值表示方式，在使用前完成类型收窄或判空。",
   "authorities": [
     {
       "source": "official",
@@ -55,22 +68,30 @@
     {
       "id": "c-ts-null",
       "text": "TypeScript 中 null/undefined 可出现在联合类型里；严格模式下使用前通常要做空值收窄。",
-      "authority_refs": [0]
+      "authority_refs": [
+        0
+      ]
     },
     {
       "id": "c-go-nil",
       "text": "Go 中多种引用类型的零值是 nil；未初始化变量有确定的零值。",
-      "authority_refs": [1]
+      "authority_refs": [
+        1
+      ]
     },
     {
       "id": "c-py-none",
       "text": "Python 用 None 表示无值；类型标注可写 str | None 等形式。",
-      "authority_refs": [2]
+      "authority_refs": [
+        2
+      ]
     },
     {
       "id": "c-java-opt",
       "text": "Java 可用 Optional 表达「可能没有」的返回值，但项目中仍常见 null。",
-      "authority_refs": [3]
+      "authority_refs": [
+        3
+      ]
     }
   ],
   "snippets": {
@@ -81,11 +102,20 @@
   },
   "annotations": {
     "typescript": [
-      { "line": 3, "note": "返回 User | null：可能没有" },
-      { "line": 10, "note": "先判 null 再读字段" }
+      {
+        "line": 3,
+        "note": "返回 User | null：可能没有"
+      },
+      {
+        "line": 10,
+        "note": "先判 null 再读字段"
+      }
     ],
     "go": [
-      { "line": 8, "note": "*User 指针；没找到返回 nil" }
+      {
+        "line": 8,
+        "note": "*User 指针；没找到返回 nil"
+      }
     ]
   },
   "quizzes": [
@@ -94,35 +124,71 @@
       "id": "q1",
       "prompt": "读代码时看到「可能没有值」，你优先确认什么？",
       "options": [
-        { "id": "a", "text": "字体颜色" },
-        { "id": "b", "text": "用什么表示空、用之前有没有判断" },
-        { "id": "c", "text": "作者星座" },
-        { "id": "d", "text": "只看函数名长度" }
+        {
+          "id": "a",
+          "text": "变量定义所在的行号位置"
+        },
+        {
+          "id": "b",
+          "text": "用什么表示空、用之前有没有判断"
+        },
+        {
+          "id": "c",
+          "text": "该文件是否使用了默认导出"
+        },
+        {
+          "id": "d",
+          "text": "接口响应头的缓存策略"
+        }
       ],
       "answer_id": "b",
       "explanation": "空值是 Bug 温床；先认表示方式再看判空。",
-      "claim_ids": ["c-ts-null", "c-go-nil"]
+      "claim_ids": [
+        "c-ts-null",
+        "c-go-nil"
+      ]
     },
     {
       "type": "single_choice",
       "id": "q2",
       "prompt": "Go 示例里「没找到用户」通常返回？",
       "options": [
-        { "id": "a", "text": "空字符串 User{}" },
-        { "id": "b", "text": "nil 指针" },
-        { "id": "c", "text": "抛 Exception" },
-        { "id": "d", "text": "Optional.empty 关键字（Go 语法）" }
+        {
+          "id": "a",
+          "text": "空字符串 User{}"
+        },
+        {
+          "id": "b",
+          "text": "nil 指针"
+        },
+        {
+          "id": "c",
+          "text": "抛 Exception"
+        },
+        {
+          "id": "d",
+          "text": "Optional.empty 关键字（Go 语法）"
+        }
       ],
       "answer_id": "b",
       "explanation": "本课示例用 *User + nil 表示缺失。",
-      "claim_ids": ["c-go-nil"]
+      "claim_ids": [
+        "c-go-nil"
+      ]
     },
     {
       "type": "intent",
       "id": "q3",
       "prompt": "一句话：类型和「空」在认读时为什么重要？",
       "reference_answer": "知道装什么、会不会没有，才知道哪里要判空、哪里会 NPE/崩。",
-      "keywords": ["空", "类型", "判", "没有", "null", "nil"],
+      "keywords": [
+        "空",
+        "类型",
+        "判",
+        "没有",
+        "null",
+        "nil"
+      ],
       "explanation": "抓住「有没有值」即可。"
     }
   ],

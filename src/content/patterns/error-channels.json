@@ -1,26 +1,38 @@
 {
   "id": "error-channels",
-  "title": "③ 失败往哪走",
-  "summary": "搭桥课：Go 的 err、Python/Java 的异常、TS 的 Result。修 Bug 先找这条通道。",
+  "title": "③ 错误通道与异常传播",
+  "summary": "对照 Go 的 error 返回值、Python/Java 异常与 TypeScript 联合类型 Result，建立排障视角。",
   "order": 3,
   "stage": "bridge",
   "level": "L2",
-  "tags": ["error-handling", "cross-stack", "bug-reading", "进阶"],
+  "tags": [
+    "error-handling",
+    "cross-stack",
+    "bug-reading",
+    "进阶"
+  ],
   "status": "verified",
-  "languages": ["typescript", "go", "python", "java"],
+  "languages": [
+    "typescript",
+    "go",
+    "python",
+    "java"
+  ],
   "doc_versions": {
     "typescript": "5.x",
     "go": "1.22+",
     "python": "3.12",
     "java": "21"
   },
-  "prerequisites": ["functions-basics"],
+  "prerequisites": [
+    "functions-basics"
+  ],
   "scan_order": [
     "哪里可能翻车（读文件、解析、校验）",
     "失败是 error 返回值、throw，还是 ok 字段",
     "谁接住了？有没有被空 catch 吞掉"
   ],
-  "intent": "失败要看得见：返回错误或抛异常，别假装成功。",
+  "intent": "让失败路径显式可见：通过返回值或异常向上传播，避免静默吞错。",
   "authorities": [
     {
       "source": "official",
@@ -55,22 +67,30 @@
     {
       "id": "c-go-error-value",
       "text": "Go 将错误视为值（error 接口），通常作为返回值传递。",
-      "authority_refs": [0]
+      "authority_refs": [
+        0
+      ]
     },
     {
       "id": "c-py-try",
       "text": "Python 运行时错误以异常形式出现，用 try/except 处理。",
-      "authority_refs": [1]
+      "authority_refs": [
+        1
+      ]
     },
     {
       "id": "c-java-throw",
       "text": "Java 用异常对象表示许多错误条件，可 throw 并由 catch 处理。",
-      "authority_refs": [2]
+      "authority_refs": [
+        2
+      ]
     },
     {
       "id": "c-ts-union",
       "text": "TypeScript 可用联合类型等静态类型表达「成功 | 失败」结果形态（配合收窄）。",
-      "authority_refs": [3]
+      "authority_refs": [
+        3
+      ]
     }
   ],
   "snippets": {
@@ -81,12 +101,24 @@
   },
   "annotations": {
     "go": [
-      { "line": 8, "note": "返回 (int, error)" },
-      { "line": 11, "note": "%w 包装底层错误，保留错误链" }
+      {
+        "line": 8,
+        "note": "返回 (int, error)"
+      },
+      {
+        "line": 11,
+        "note": "%w 包装底层错误，保留错误链"
+      }
     ],
     "typescript": [
-      { "line": 4, "note": "Result 联合：成功与失败不同形态" },
-      { "line": 14, "note": "用 r.ok 收窄后才能安全读 value" }
+      {
+        "line": 4,
+        "note": "Result 联合：成功与失败不同形态"
+      },
+      {
+        "line": 14,
+        "note": "用 r.ok 收窄后才能安全读 value"
+      }
     ]
   },
   "quizzes": [
@@ -95,35 +127,73 @@
       "id": "q1",
       "prompt": "修跨语言 bug 时，优先找的是？",
       "options": [
-        { "id": "a", "text": "颜色主题配置" },
-        { "id": "b", "text": "失败如何表示、谁处理、谁吞掉" },
-        { "id": "c", "text": "是否用了 tab 缩进" },
-        { "id": "d", "text": "README 里的徽章数量" }
+        {
+          "id": "a",
+          "text": "代码的注释覆盖率与格式缩进"
+        },
+        {
+          "id": "b",
+          "text": "失败如何表示、谁处理、谁吞掉"
+        },
+        {
+          "id": "c",
+          "text": "变量命名风格（驼峰或下划线）"
+        },
+        {
+          "id": "d",
+          "text": "依赖包的版本号锁定方式"
+        }
       ],
       "answer_id": "b",
       "explanation": "错误通道决定故障如何显现与传播。",
-      "claim_ids": ["c-go-error-value", "c-py-try", "c-java-throw"]
+      "claim_ids": [
+        "c-go-error-value",
+        "c-py-try",
+        "c-java-throw"
+      ]
     },
     {
       "type": "single_choice",
       "id": "q2",
       "prompt": "TS 示例中 if (!r.ok) 的作用主要是？",
       "options": [
-        { "id": "a", "text": "网络重试" },
-        { "id": "b", "text": "收窄联合类型，区分失败与成功字段" },
-        { "id": "c", "text": "启动 JVM" },
-        { "id": "d", "text": "声明 Go 的 error 接口" }
+        {
+          "id": "a",
+          "text": "网络重试"
+        },
+        {
+          "id": "b",
+          "text": "收窄联合类型，区分失败与成功字段"
+        },
+        {
+          "id": "c",
+          "text": "触发垃圾回收释放内存"
+        },
+        {
+          "id": "d",
+          "text": "将异步 Promise 转为同步调用"
+        }
       ],
       "answer_id": "b",
       "explanation": "控制流收窄是 TypeScript 处理联合类型的关键手段。",
-      "claim_ids": ["c-ts-union"]
+      "claim_ids": [
+        "c-ts-union"
+      ]
     },
     {
       "type": "intent",
       "id": "q3",
       "prompt": "为什么认读代码时要先标出错误通道？",
       "reference_answer": "因为失败如何表示与处理决定了 bug 表现和调用链上的责任点。",
-      "keywords": ["失败", "错误", "异常", "处理", "调用", "bug", "吞"],
+      "keywords": [
+        "失败",
+        "错误",
+        "异常",
+        "处理",
+        "调用",
+        "bug",
+        "吞"
+      ],
       "explanation": "与语法细节相比，错误通道更直接影响排障。"
     }
   ],

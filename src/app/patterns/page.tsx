@@ -9,8 +9,7 @@ export default function PatternsPage() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="mb-2 text-2xl font-semibold">模式库 · 由易到难</h1>
       <p className="mb-8 max-w-2xl text-sm leading-relaxed text-zinc-500">
-        按主线序号往下学：先打底，再搭桥，再上阵。
-        跳着学容易懵——前面的锚点后面都要用。
+        建议按序号依次阅读：先掌握函数、组件与错误处理，再进入异步、网络与工程实践。
       </p>
 
       <div className="space-y-10">

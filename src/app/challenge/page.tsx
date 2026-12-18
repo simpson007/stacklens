@@ -31,13 +31,12 @@ export default function ChallengeHubPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <div className="mb-8">
-        <p className="mb-1 text-sm font-medium text-amber-400">闯关模式</p>
+        <p className="mb-1 text-sm font-medium text-amber-400">分级测验</p>
         <h1 className="mb-2 text-3xl font-semibold tracking-tight text-white">
-          打关卡，涨经验，停不下来
+          限时代码认读测验
         </h1>
         <p className="max-w-xl text-sm leading-relaxed text-zinc-400">
-          关卡 1→4 由易到难，XP 解锁后一关。每日题前易后难。
-          限时、连击、宝箱、错题复仇都在。右上角可关音效。
+          按难度梯度分阶段解锁，支持每日 5 题定量练习与错题回顾。顶栏可随时关闭提示音。
         </p>
       </div>
 
@@ -69,7 +68,7 @@ export default function ChallengeHubPage() {
             )}
           </div>
           <p className="text-xs text-zinc-500">
-            每天 5 道固定题。打完开宝箱，连续打卡经验更多。
+            每天 5 道固定题目，完成后可领取当日学习奖励。
           </p>
         </Link>
 
@@ -84,15 +83,15 @@ export default function ChallengeHubPage() {
         >
           <div className="mb-2 flex items-center gap-2">
             <Skull className="h-5 w-5 text-rose-400" />
-            <span className="font-semibold text-zinc-50">错题复仇</span>
+            <span className="font-semibold text-zinc-50">错题回顾</span>
             <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] text-zinc-400">
-              {wrongCount} 题待打脸
+              {wrongCount} 题待复习
             </span>
           </div>
           <p className="text-xs text-zinc-500">
             {wrongCount > 0
-              ? "专治打脸。答对自动移出错题本，经验 ×1.3。"
-              : "错题本还是空的，先去打几关「攒仇」。"}
+              ? "重做历史错题，答对后自动移出错题本（经验 ×1.3）。"
+              : "当前暂无错题，完成任意测验后错题会自动收录于此。"}
           </p>
         </Link>
       </div>
@@ -173,11 +172,11 @@ export default function ChallengeHubPage() {
         <Volume2 className="mr-1 inline h-3 w-3" />
         顶栏可开关音效 ·{" "}
         <Star className="mr-1 inline h-3 w-3 text-amber-500" />
-        想搞懂再打？去{" "}
+        需要先查阅知识点？返回{" "}
         <Link href="/patterns" className="text-emerald-500 hover:underline">
           模式库
         </Link>
-        。段位：{game ? levelFromXp(game.xp).title : "…"}
+        。当前等级：{game ? levelFromXp(game.xp).title : "…"}
       </p>
     </div>
   );

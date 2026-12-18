@@ -1,25 +1,37 @@
 {
   "id": "component-props-state",
-  "title": "② 组件：外面传的 vs 自己记的",
-  "summary": "前端打底：props 是爹给的，state/ref 是自己小本本。仍比错误通道简单。",
+  "title": "② 组件输入（Props）与内部状态",
+  "summary": "前端基础：区分父组件传入的只读 props 与组件内部可变的响应式 state/ref。",
   "order": 2,
   "stage": "foundation",
   "level": "L1",
-  "tags": ["frontend", "vue", "react", "components", "入门"],
+  "tags": [
+    "frontend",
+    "vue",
+    "react",
+    "components",
+    "入门"
+  ],
   "status": "verified",
-  "languages": ["vue", "react", "typescript"],
+  "languages": [
+    "vue",
+    "react",
+    "typescript"
+  ],
   "doc_versions": {
     "vue": "3.x",
     "react": "19 docs",
     "typescript": "5.x"
   },
-  "prerequisites": ["functions-basics"],
+  "prerequisites": [
+    "functions-basics"
+  ],
   "scan_order": [
     "组件叫什么、边界在哪",
     "哪些是外面传入的 props（别乱改）",
     "哪些是自己的 count/state，点一下会变"
   ],
-  "intent": "组件 = 可复用的小界面：外面传 props，里面用状态记住会变的东西。",
+  "intent": "将组件拆分为外部只读输入（props）和内部可变状态（state/ref），遵循单向数据流。",
   "authorities": [
     {
       "source": "official",
@@ -54,22 +66,30 @@
     {
       "id": "c-vue-props",
       "text": "Vue 中 props 由父传入，子组件应视为只读输入。",
-      "authority_refs": [0]
+      "authority_refs": [
+        0
+      ]
     },
     {
       "id": "c-vue-ref",
       "text": "Vue 3 组合式 API 常用 ref 保存组件本地响应式状态。",
-      "authority_refs": [1]
+      "authority_refs": [
+        1
+      ]
     },
     {
       "id": "c-react-props",
       "text": "React props 是组件的只读输入。",
-      "authority_refs": [2]
+      "authority_refs": [
+        2
+      ]
     },
     {
       "id": "c-react-state",
       "text": "React 用 state 保存组件记忆；更新 state 会排队重新渲染。",
-      "authority_refs": [3]
+      "authority_refs": [
+        3
+      ]
     }
   ],
   "snippets": {
@@ -79,12 +99,24 @@
   },
   "annotations": {
     "vue": [
-      { "line": 4, "note": "defineProps：外部输入" },
-      { "line": 5, "note": "ref：本地状态" }
+      {
+        "line": 4,
+        "note": "defineProps：外部输入"
+      },
+      {
+        "line": 5,
+        "note": "ref：本地状态"
+      }
     ],
     "react": [
-      { "line": 5, "note": "解构 props" },
-      { "line": 6, "note": "useState：本地状态" }
+      {
+        "line": 5,
+        "note": "解构 props"
+      },
+      {
+        "line": 6,
+        "note": "useState：本地状态"
+      }
     ]
   },
   "quizzes": [
@@ -93,35 +125,73 @@
       "id": "q1",
       "prompt": "父组件传入、子组件不应直接改写的是？",
       "options": [
-        { "id": "a", "text": "props" },
-        { "id": "b", "text": "子组件内部的 count 状态" },
-        { "id": "c", "text": "CSS 文件名" },
-        { "id": "d", "text": "package-lock.json" }
+        {
+          "id": "a",
+          "text": "props"
+        },
+        {
+          "id": "b",
+          "text": "子组件内部的 count 状态"
+        },
+        {
+          "id": "c",
+          "text": "事件回调函数体"
+        },
+        {
+          "id": "d",
+          "text": "组件挂载后的 DOM 节点引用"
+        }
       ],
       "answer_id": "a",
       "explanation": "Vue/React 官方均强调 props 作为只读输入。",
-      "claim_ids": ["c-vue-props", "c-react-props"]
+      "claim_ids": [
+        "c-vue-props",
+        "c-react-props"
+      ]
     },
     {
       "type": "single_choice",
       "id": "q2",
       "prompt": "点击按钮数字增加，依赖的是？",
       "options": [
-        { "id": "a", "text": "仅修改 props.label" },
-        { "id": "b", "text": "更新组件本地状态（ref / useState）" },
-        { "id": "c", "text": "修改 HTML 文件扩展名" },
-        { "id": "d", "text": "Go 的 defer" }
+        {
+          "id": "a",
+          "text": "仅修改 props.label"
+        },
+        {
+          "id": "b",
+          "text": "更新组件本地状态（ref / useState）"
+        },
+        {
+          "id": "c",
+          "text": "直接覆盖父组件作用域变量"
+        },
+        {
+          "id": "d",
+          "text": "手动调用 window.location.reload()"
+        }
       ],
       "answer_id": "b",
       "explanation": "本地状态变更驱动 UI 更新。",
-      "claim_ids": ["c-vue-ref", "c-react-state"]
+      "claim_ids": [
+        "c-vue-ref",
+        "c-react-state"
+      ]
     },
     {
       "type": "intent",
       "id": "q3",
       "prompt": "一句话区分 props 与 state。",
       "reference_answer": "props 是外部传入的只读输入，state 是组件自己的可变记忆。",
-      "keywords": ["props", "state", "外部", "只读", "内部", "可变", "传入"],
+      "keywords": [
+        "props",
+        "state",
+        "外部",
+        "只读",
+        "内部",
+        "可变",
+        "传入"
+      ],
       "explanation": "这是前端认读的核心二分。"
     }
   ],

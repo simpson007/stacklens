@@ -1,25 +1,37 @@
 {
   "id": "middleware-pipeline",
-  "title": "⑨ 中间件 / 管道",
-  "summary": "上阵：请求前后多包几层（鉴权、日志、CORS）。认读时找「谁包住了 handler」。",
+  "title": "⑨ 中间件与请求管道",
+  "summary": "理解鉴权、日志、CORS 等横切逻辑如何包裹业务 handler，以及洋葱模型的执行顺序。",
   "order": 9,
   "stage": "application",
   "level": "L3",
-  "tags": ["middleware", "http", "pipeline", "backend"],
+  "tags": [
+    "middleware",
+    "http",
+    "pipeline",
+    "backend"
+  ],
   "status": "verified",
-  "languages": ["go", "typescript", "python"],
+  "languages": [
+    "go",
+    "typescript",
+    "python"
+  ],
   "doc_versions": {
     "go": "1.22+",
     "typescript": "5.x",
     "python": "3.12"
   },
-  "prerequisites": ["functions-basics", "http-handler"],
+  "prerequisites": [
+    "functions-basics",
+    "http-handler"
+  ],
   "scan_order": [
     "真正的业务 handler 在哪",
     "外面包了哪些中间件/装饰函数",
     "顺序：谁先执行、谁最后执行、错误谁处理"
   ],
-  "intent": "在核心处理前后插入可复用的横切逻辑（日志、鉴权等），组成管道。",
+  "intent": "在不侵入核心业务逻辑的前提下，通过函数包装或拦截链统一处理请求前后逻辑。",
   "authorities": [
     {
       "source": "official",
@@ -47,17 +59,23 @@
     {
       "id": "c-go-handler-wrap",
       "text": "Go 常通过包装 http.Handler 在调用前后插入逻辑，形成中间件链。",
-      "authority_refs": [0]
+      "authority_refs": [
+        0
+      ]
     },
     {
       "id": "c-ts-hof",
       "text": "TypeScript/JS 里中间件多为接收 next 的高阶函数，再交给框架挂载。",
-      "authority_refs": [1]
+      "authority_refs": [
+        1
+      ]
     },
     {
       "id": "c-py-wrap",
       "text": "Python 可用包装函数/装饰器在调用前后插入逻辑。",
-      "authority_refs": [2]
+      "authority_refs": [
+        2
+      ]
     }
   ],
   "snippets": {
@@ -67,8 +85,14 @@
   },
   "annotations": {
     "go": [
-      { "line": 8, "note": "接收 next，返回新 Handler" },
-      { "line": 11, "note": "先日志，再交给真正业务" }
+      {
+        "line": 8,
+        "note": "接收 next，返回新 Handler"
+      },
+      {
+        "line": 11,
+        "note": "先日志，再交给真正业务"
+      }
     ]
   },
   "quizzes": [
@@ -77,35 +101,72 @@
       "id": "q1",
       "prompt": "中间件认读时最关键的是？",
       "options": [
-        { "id": "a", "text": "只看 CSS" },
-        { "id": "b", "text": "业务 handler 在哪、外面包了谁、执行顺序" },
-        { "id": "c", "text": "变量名是否押韵" },
-        { "id": "d", "text": "有没有用 tab" }
+        {
+          "id": "a",
+          "text": "仅关注最终返回的 JSON 字段排序"
+        },
+        {
+          "id": "b",
+          "text": "业务 handler 在哪、外面包了谁、执行顺序"
+        },
+        {
+          "id": "c",
+          "text": "中间件文件的目录嵌套层级"
+        },
+        {
+          "id": "d",
+          "text": "HTTP 协议版本号是 1.1 还是 2"
+        }
       ],
       "answer_id": "b",
       "explanation": "横切逻辑挂在链上，顺序决定鉴权/日志是否生效。",
-      "claim_ids": ["c-go-handler-wrap"]
+      "claim_ids": [
+        "c-go-handler-wrap"
+      ]
     },
     {
       "type": "single_choice",
       "id": "q2",
       "prompt": "withLog(next) 这种写法本质是？",
       "options": [
-        { "id": "a", "text": "删除 next" },
-        { "id": "b", "text": "用新函数包住 next，前后加逻辑" },
-        { "id": "c", "text": "编译器插件" },
-        { "id": "d", "text": "数据库事务" }
+        {
+          "id": "a",
+          "text": "跳过鉴权直接执行路由响应"
+        },
+        {
+          "id": "b",
+          "text": "用新函数包住 next，前后加逻辑"
+        },
+        {
+          "id": "c",
+          "text": "在编译阶段静态展开所有路由代码"
+        },
+        {
+          "id": "d",
+          "text": "将同步请求强制转为消息队列异步消费"
+        }
       ],
       "answer_id": "b",
       "explanation": "包装/高阶函数是中间件的认读模型。",
-      "claim_ids": ["c-ts-hof", "c-py-wrap"]
+      "claim_ids": [
+        "c-ts-hof",
+        "c-py-wrap"
+      ]
     },
     {
       "type": "intent",
       "id": "q3",
       "prompt": "中间件管道一句话？",
       "reference_answer": "在核心处理前后插入可复用步骤，串成一条调用链。",
-      "keywords": ["前后", "包装", "链", "横切", "handler", "日志", "鉴权"],
+      "keywords": [
+        "前后",
+        "包装",
+        "链",
+        "横切",
+        "handler",
+        "日志",
+        "鉴权"
+      ],
       "explanation": "横切关注点。"
     }
   ],

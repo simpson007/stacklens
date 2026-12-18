@@ -1,25 +1,37 @@
 {
   "id": "config-env",
-  "title": "⑬ 配置与环境变量",
-  "summary": "上阵：密钥和地址从哪来。认读时找 os.Getenv / process.env，别把密钥写死在代码里。",
+  "title": "⑬ 配置外置与环境变量",
+  "summary": "通过 os.Getenv / process.env 读取随环境变化的配置与密钥，避免敏感信息硬编码进源码。",
   "order": 13,
   "stage": "application",
   "level": "L3",
-  "tags": ["config", "env", "ops", "cross-stack"],
+  "tags": [
+    "config",
+    "env",
+    "ops",
+    "cross-stack"
+  ],
   "status": "verified",
-  "languages": ["go", "typescript", "python"],
+  "languages": [
+    "go",
+    "typescript",
+    "python"
+  ],
   "doc_versions": {
     "go": "1.22+",
     "typescript": "5.x",
     "python": "3.12"
   },
-  "prerequisites": ["functions-basics", "modules-imports"],
+  "prerequisites": [
+    "functions-basics",
+    "modules-imports"
+  ],
   "scan_order": [
     "配置键名是什么（环境变量名）",
     "缺省值/是否必填",
     "有没有把密钥硬编码进仓库"
   ],
-  "intent": "从环境读取会随部署变化的配置（地址、密钥开关），而不是写死在源码里。",
+  "intent": "将密钥、服务地址与运行开关与代码解耦，按部署环境动态注入。",
   "authorities": [
     {
       "source": "official",
@@ -47,17 +59,23 @@
     {
       "id": "c-go-getenv",
       "text": "Go 可用 os.Getenv 读取环境变量。",
-      "authority_refs": [0]
+      "authority_refs": [
+        0
+      ]
     },
     {
       "id": "c-cfg-shape",
       "text": "用类型/结构描述配置字段，有助于认清需要哪些键。",
-      "authority_refs": [1]
+      "authority_refs": [
+        1
+      ]
     },
     {
       "id": "c-py-environ",
       "text": "Python 通过 os.environ 访问环境变量。",
-      "authority_refs": [2]
+      "authority_refs": [
+        2
+      ]
     }
   ],
   "snippets": {
@@ -66,8 +84,18 @@
     "python": "import os\nfrom dataclasses import dataclass\n\n@dataclass\nclass Config:\n    api_base: str\n    token: str\n\ndef load() -> Config:\n    return Config(\n        api_base=os.environ.get(\"API_BASE\", \"\"),\n        token=os.environ.get(\"API_TOKEN\", \"\"),\n    )"
   },
   "annotations": {
-    "go": [{ "line": 12, "note": "从环境读，不写死密钥" }],
-    "python": [{ "line": 12, "note": "get 带默认空串" }]
+    "go": [
+      {
+        "line": 12,
+        "note": "从环境读，不写死密钥"
+      }
+    ],
+    "python": [
+      {
+        "line": 12,
+        "note": "get 带默认空串"
+      }
+    ]
   },
   "quizzes": [
     {
@@ -75,35 +103,69 @@
       "id": "q1",
       "prompt": "密钥写在源码常量里，主要问题是？",
       "options": [
-        { "id": "a", "text": "编译会更快" },
-        { "id": "b", "text": "容易进 Git，泄露且难按环境切换" },
-        { "id": "c", "text": "TypeScript 不允许字符串" },
-        { "id": "d", "text": "Go 会自动加密" }
+        {
+          "id": "a",
+          "text": "运行时无法读取字符串常量"
+        },
+        {
+          "id": "b",
+          "text": "容易进 Git，泄露且难按环境切换"
+        },
+        {
+          "id": "c",
+          "text": "会阻止打包工具执行 Tree-shaking"
+        },
+        {
+          "id": "d",
+          "text": "不同操作系统会更改常量编码格式"
+        }
       ],
       "answer_id": "b",
       "explanation": "配置外置是基本安全与部署习惯。",
-      "claim_ids": ["c-go-getenv", "c-py-environ"]
+      "claim_ids": [
+        "c-go-getenv",
+        "c-py-environ"
+      ]
     },
     {
       "type": "single_choice",
       "id": "q2",
       "prompt": "Go 读环境变量常用？",
       "options": [
-        { "id": "a", "text": "os.Getenv" },
-        { "id": "b", "text": "v-model" },
-        { "id": "c", "text": "useState" },
-        { "id": "d", "text": "Optional.of" }
+        {
+          "id": "a",
+          "text": "os.Getenv"
+        },
+        {
+          "id": "b",
+          "text": "fmt.Scanln"
+        },
+        {
+          "id": "c",
+          "text": "http.ListenAndServe"
+        },
+        {
+          "id": "d",
+          "text": "context.Background"
+        }
       ],
       "answer_id": "a",
       "explanation": "标准库 os.Getenv。",
-      "claim_ids": ["c-go-getenv"]
+      "claim_ids": [
+        "c-go-getenv"
+      ]
     },
     {
       "type": "intent",
       "id": "q3",
       "prompt": "配置/环境变量模式一句话？",
       "reference_answer": "会变的地址和密钥从环境读，别写死在代码里。",
-      "keywords": ["环境", "配置", "密钥", "部署"],
+      "keywords": [
+        "环境",
+        "配置",
+        "密钥",
+        "部署"
+      ],
       "explanation": "随环境变化。"
     }
   ],

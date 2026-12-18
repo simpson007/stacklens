@@ -35,7 +35,7 @@ export function DailyChest() {
     if (r.ok) {
       sfx.chest();
       setPop(r.xp);
-      setMsg(`开箱成功！+${r.xp} XP（连续宝箱 ${r.game.chestStreak} 天）`);
+      setMsg(`已领取每日奖励 +${r.xp} XP（已连续打卡 ${r.game.chestStreak} 天）`);
       notifyGameUpdated();
       setTimeout(() => setPop(null), 1500);
     } else {
@@ -69,11 +69,11 @@ export function DailyChest() {
           {claimed ? <Check className="h-6 w-6" /> : <Gift className="h-6 w-6" />}
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="font-semibold text-zinc-100">每日打卡宝箱</h3>
+          <h3 className="font-semibold text-zinc-100">每日练习奖励</h3>
           <p className="mt-0.5 text-xs leading-relaxed text-zinc-500">
-            完成今日挑战后开启。连续领奖经验会涨一点。
+            完成今日练习后可领取额外经验，连续打卡会逐步递增。
             {game.chestStreak > 0 && !claimed && (
-              <> 当前宝箱连续 {game.chestStreak} 天。</>
+              <> 已连续打卡 {game.chestStreak} 天。</>
             )}
           </p>
           <button
@@ -88,10 +88,10 @@ export function DailyChest() {
             )}
           >
             {claimed
-              ? "今天已领过"
+              ? "今日已领取"
               : dailyDone
-                ? "开箱！"
-                : "先打每日挑战"}
+                ? "领取奖励"
+                : "完成每日练习后解锁"}
           </button>
           {msg && (
             <p className="mt-2 text-xs text-amber-200/90">{msg}</p>

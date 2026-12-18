@@ -1,19 +1,19 @@
 [
   {
     "id": "warm-up-1",
-    "title": "第 1 关 · 热身：认入口",
-    "blurb": "最简单。函数、props、第一眼看哪。建议先学主线 ①②。",
+    "title": "第 1 组 · 基础入口与状态",
+    "blurb": "聚焦函数签名、组件 props 与局部状态，对应主线 ①②。",
     "difficulty": 1,
     "timeLimitSec": 120,
     "lives": 3,
     "unlockXp": 0,
-    "tags": ["入门", "扫读"],
+    "tags": ["基础", "入口"],
     "questionIds": ["w1-q3", "w1-q1", "w1-q2"]
   },
   {
     "id": "error-radar",
-    "title": "第 2 关 · 错误与空值",
-    "blurb": "失败通道 + 类型与空。建议主线 ③⑥。题从易到难。",
+    "title": "第 2 组 · 错误处理与空值安全",
+    "blurb": "覆盖异常/error 传播与空值收窄，对应主线 ③⑥。",
     "difficulty": 2,
     "timeLimitSec": 200,
     "lives": 3,
@@ -23,8 +23,8 @@
   },
   {
     "id": "structure-scan",
-    "title": "第 3 关 · 结构扫读",
-    "blurb": "模块从哪引进来、列表怎么转。建议主线 ⑦⑧。",
+    "title": "第 3 组 · 模块与集合遍历",
+    "blurb": "考察模块导出可见性与集合映射迭代，对应主线 ⑦⑧。",
     "difficulty": 2,
     "timeLimitSec": 160,
     "lives": 3,
@@ -34,8 +34,8 @@
   },
   {
     "id": "async-chaos",
-    "title": "第 4 关 · 异步与管道",
-    "blurb": "请求、竞态、中间件顺序。建议主线 ④⑤⑨。",
+    "title": "第 4 组 · 异步请求与中间件管道",
+    "blurb": "覆盖异步竞态、HTTP 响应与中间件执行顺序，对应主线 ④⑤⑨。",
     "difficulty": 3,
     "timeLimitSec": 260,
     "lives": 2,
@@ -45,13 +45,13 @@
   },
   {
     "id": "boss-cross-stack",
-    "title": "第 5 关 · Boss 融会",
-    "blurb": "综合意图、跨语言、审 AI。建议主线 ⑩ 摸过再来。",
+    "title": "第 5 组 · 跨栈综合审查",
+    "blurb": "综合考察多语言风险识别与生成代码审查，建议完成主线 ⑩ 后作答。",
     "difficulty": 4,
     "timeLimitSec": 320,
     "lives": 2,
     "unlockXp": 220,
-    "tags": ["Boss", "AI 审查"],
+    "tags": ["综合", "代码审查"],
     "questionIds": ["boss-q5", "boss-q4", "ai-q1", "boss-q1", "boss-q3", "ai-q2", "boss-q2"]
   }
 ]
